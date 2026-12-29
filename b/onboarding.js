@@ -53,6 +53,7 @@ function draw() {
     if (i === 1) o *= win(k, .84, .98); if (!i) o *= 1 - win(k, .12, .5)
     const h = tall[i].at; if (o > .004 || i === s) e.style.height = h.toFixed(1) + 'px'
     put(e, mix(x(i0), x(i0 + 1), f) + (mix(wide[i0], wide[i0 + 1], f) - wide[i]) / 2 , rail.at - GAP - h + d * 70, o)
+    if (i === s + 1) e.style.visibility = 'visible'
   })
   const bw = mix(wide[i0], wide[i0 + 1], f), end = win(n, LAST - 1, LAST); next.style.width = mix(bw, 200, end) + 'px'
   put(next, mix(mix(x(i0), x(i0 + 1), f), (W - 200) / 2, end), rail.at, s === LAST && !opened ? 1 - end : 1)
@@ -160,7 +161,7 @@ function pass(quiet) {
   $('.light').animate([{ clipPath: 'inset(24% 0 24% 0 round 16px)', transform: 'scaleX(1.2)' }, { clipPath: 'inset(0 0 0 0 round 19px)', transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.1,0,0,1)' })
   $('.tile').animate([{ opacity: 0, transform: 'scale(.4) rotate(-70deg)' }, { opacity: 1, transform: 'scale(1.1) rotate(9deg)', offset: .5 }, { transform: 'scale(.98) rotate(-3deg)', offset: .75 }, { opacity: 1, transform: 'none' }], { duration: 1100, easing: 'ease-out' })
   $('.yes').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 1, offset: .4 }, { strokeDashoffset: 0 }], { duration: 950, easing: soft })
-  $('.proof').animate([{ filter: 'drop-shadow(0 0 0 #ffb84d00)' }, { filter: 'drop-shadow(0 10px 60px #ffb84db0)', offset: .4 }, { filter: 'drop-shadow(0 0 0 #ffb84d00)' }], { duration: 1800, easing: soft })
+  $('.halo').animate([{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'scale(1)', offset: .4 }, { opacity: 0, transform: 'scale(1.12)' }], { duration: 1800, easing: soft })
   ;[...$('.passed').children].forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 150 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.1,0,0,1)' }))
 }
 function approve() { const list = $$('.opening li'); list.forEach(x => x.classList.remove('on')); const next = i => { if (i === list.length) return timer = setTimeout(ready, 550); timer = setTimeout(() => { list[i].classList.add('on'); next(i + 1) }, i ? 850 : 1000) }; next(0) }
