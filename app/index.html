@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="art/petal-symbol.svg">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="signin.css">
+<link rel="stylesheet" href="claim.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="charts.css">
+<link rel="stylesheet" href="stock.css">
+<link rel="stylesheet" href="kyc.css">
+<link rel="stylesheet" href="transfer.css">
+<link rel="stylesheet" href="island.css">
+<link rel="stylesheet" href="lands.css">
+<link rel="stylesheet" href="terminal.css">
+<link rel="stylesheet" href="ticket.css">
+<link rel="stylesheet" href="candles.css">
+<link rel="stylesheet" href="company.css">
+<link rel="stylesheet" href="desk.css">
+<style>
+@media (max-width: 760px) {
+  #app aside { display: none; } #app main { padding-right: 20px; }
+  #app .own h1.big, .charts h1.big, #app .own .charts h1.big { font-size: 46px; } #app .numbers dd { font-size: 22px; white-space: normal; }
+  .charts .switch { padding: 4px; font-size: 14px; } .charts .switch button { padding-inline: 12px; }
+  #demo { right: 50%; bottom: 2px; transform: translateX(50%); } #demo > button { padding: 4px 10px; font-size: 11px; box-shadow: none; }
+}
+</style>
+<body>
+<div id="stage"></div>
+<script type="module" src="main.js"></script>
+</html>

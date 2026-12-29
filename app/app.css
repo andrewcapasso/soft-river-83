@@ -1,0 +1,103 @@
+#app { --side: clamp(32px, 4.6vw, 88px); --panel: clamp(340px, 22.5vw, 432px); --muted: #374a6c; display: flex; flex-direction: column; background: #fff; }
+:where(#app) small { font-size: 12px; } :where(#app) :is(ul, ol) { list-style: none; padding: 0; }
+#app .icon { width: 16px; height: 16px; flex: none; fill: currentColor; } #app .icon .line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+#app .banner { display: grid; grid-template-rows: 1fr; flex: none; background: #ffdb0126; transition: grid-template-rows .55s var(--resize); } #app.cleared .banner { grid-template-rows: 0fr; }
+#app .banner button { display: flex; align-items: center; gap: 16px; min-height: 0; overflow: hidden; padding: 0 20px 0 16px; color: #735a00; font-size: 14px; }
+#app .banner button::before { content: ""; height: 60px; margin-right: -16px; } #app .banner span { flex: 1; padding-top: 3px; }
+#app .banner i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: #fff3c0; background: linear-gradient(#a08730, #b39c45); }
+#app .banner button > .icon { transition: transform .3s var(--enter); } #app .banner button:hover > .icon { transform: translateX(4px); } #app .banner button:focus-visible { outline-offset: -4px; }
+
+#app .bar { position: relative; z-index: 3; display: flex; align-items: center; flex: none; height: 84px; padding: 0 44px; border-bottom: 1px solid #e8edfc; background: #fff; font-size: 14px; }
+#app .home { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 24px 0 -12px; }
+#app nav { display: flex; gap: 12px; margin-right: auto; } #app nav button { padding: 12px 16px 9px; color: #374a6cb8; transition: color .2s; } #app nav button:hover, #app nav [aria-current] { color: #000; }
+#app .find { position: relative; display: flex; align-items: center; width: clamp(200px, 17vw, 327px); color: var(--muted); } #app .find > .icon { position: absolute; left: 14px; pointer-events: none; }
+#app .find input { width: 100%; height: 36px; padding: 3px 44px 0 40px; color: var(--text); background: #fff; border: 1px solid #e3e8f7; border-radius: 8px; outline: 0; transition: border-color .15s; }
+#app .find input::placeholder { color: var(--muted); opacity: 1; } #app .find input:hover { border-color: #cbd4ee; } #app .find input:focus { border-color: var(--blue); }
+#app .find kbd { position: absolute; right: 12px; font: 12px Inter, system-ui, sans-serif; pointer-events: none; } #app .find input:focus ~ kbd { opacity: 0; }
+#found, #app .account > div { position: absolute; top: calc(100% + 8px); right: 0; padding: 6px; border-radius: 12px; background: #fff; border: 1px solid #e8edfc; box-shadow: 0 16px 48px #18202f1f; }
+#found { width: max(100%, 280px); } #found li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 8px; color: var(--text); cursor: pointer; } #found li b { flex: 1; }
+#found li:hover, #found [aria-selected=true] { background: var(--page); } #found .none { color: var(--muted); cursor: default; background: none; }
+#app .account { position: relative; margin: 0 -14px 0 12px; } #app .account > button { display: grid; place-items: center; width: 44px; height: 44px; }
+#app .account > div { width: 240px; } #app .account p { padding: 10px 12px 14px; } #app .account p small { display: block; color: var(--muted); }
+#app .account div button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 11px 12px; border-radius: 8px; } #app .account div button:enabled:hover { background: var(--page); } #app .account div button:disabled { cursor: default; } #app .account div button small { color: var(--muted); }
+
+#app .body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#app .glow { position: absolute; inset: 0; opacity: 0; transition: opacity .7s; background:
+  radial-gradient(270px 300px at -30px 300px, #f08cffb8, #f7b4ff80 45%, #fbd8ff40 75%, transparent), radial-gradient(330px 260px at 60px 0, #fbd3ff80, #fce4ff4d 55%, transparent),
+  radial-gradient(520px 540px at calc(100% - 50px) -70px, #fccdc2 16%, #f8d3f0 40%, #efe9ffcc 62%, #f3f5ff66 82%, transparent); } #app.glows .glow { opacity: 1; }
+#app main { position: absolute; inset: 0; overflow: hidden auto; outline: 0; padding: 88px max(var(--side), (100vw - 1280px) / 2) 150px; transition: padding .55s var(--resize); }
+#app.beside main { padding-left: var(--side); padding-right: calc(var(--panel) + 16px + clamp(32px, 5.4vw, 104px)); }
+#app main:has(.stock, .cover) { padding-top: 40px; }
+#app .page { max-width: 1280px; container-type: inline-size; }
+
+#app .label { font-size: 14px; color: #18202f99; } #app .own h1 { max-width: 750px; margin: 20px 0 0; font-size: 48px; line-height: 1.4; text-wrap: pretty; } #app .own h1.short { max-width: 600px; }
+#app .own h2 { font-size: 20px; } #app .own h1.big { margin-top: 10px; font-size: 64px; line-height: 1.2; letter-spacing: -.03em; } #app sup { font-size: 12px; letter-spacing: 0; vertical-align: super; line-height: 0; } #app .big sup { font-size: 16px; vertical-align: 1.7em; }
+
+#app .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 64px 0; }
+#app .choices button { display: grid; grid-template: 1fr auto auto / 1fr auto; align-items: end; height: 151px; padding: 20px; border-radius: 8px; background: #ffffffb8; box-shadow: 0 1px 8px #18202f14, 0 16px 64px #18202f0a; transition: background .2s, box-shadow .3s; } #app .choices button:hover { background: #fff; box-shadow: 0 2px 10px #18202f21, 0 16px 64px #18202f12; }
+#app .choices .icon:first-child { grid-column: 1 / 3; align-self: start; width: 24px; height: 24px; color: var(--ink); } #app .choices b { grid-column: 1; font-size: 18px; } #app .choices small { grid-column: 1; margin-top: 4px; color: #18202f99; }
+#app .choices .icon:last-child { grid-area: 2 / 2 / 4 / 3; width: 20px; height: 20px; transition: transform .3s var(--enter); } #app .choices button:hover .icon:last-child { transform: translateX(4px); }
+#app .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 32px 0 26px; border: solid #e8edfc; border-width: 1px 0; }
+#app .own dt { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--muted); } #app .own dd { margin: 14px 0 0; font-size: 32px; line-height: 1.2; white-space: nowrap; } #app .own dd.up { color: var(--up); }
+#app .own dt i { width: 8px; height: 8px; border-radius: 9px; } #app .blue { background: var(--blue); } #app .pink { background: var(--pink); } #app .ink { background: var(--ink); } #app .tied { background: #182f2f40; }
+
+#app .picks > header { display: flex; justify-content: space-between; align-items: end; } #app .picks > header div { display: flex; gap: 8px; flex: none; margin-left: 24px; }
+#app .picks > header button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #e3e8f7; border-radius: 8px; background: #fff; transition: opacity .2s; } #app .picks > header button:disabled { opacity: .4; cursor: default; } #app .picks > header .icon { width: 14px; height: 14px; }
+#app .picks h1 { max-width: 600px; margin-bottom: 16px; }
+#app .row { display: flex; gap: 24px; margin: 32px -32px 0 0; padding: 0 32px 0 0; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; border-radius: 8px 0 0 8px; } #app .row.more { mask: linear-gradient(90deg, #000 calc(100% - 110px), transparent); }
+#app .row > button { position: relative; flex: none; width: min(443px, 82cqw); height: 228px; padding: 22px 20px; border-radius: 8px; overflow: hidden; color: #fff; display: flex; scroll-snap-align: start; isolation: isolate; } #app .row > button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+#app .row b { display: block; font-size: 24px; line-height: 1.2; } #app .row small { position: absolute; left: 20px; bottom: 18px; } #app .row small i { margin-left: 8px; padding: 4px 5px; border-radius: 4px; font-style: normal; background: #0003; }
+#app .row button > .icon { position: absolute; right: 20px; bottom: 18px; width: 22px; height: 22px; opacity: 0; transform: translateX(-8px); transition: .35s var(--enter); } #app .row button:hover > .icon, #app .row button:focus-visible > .icon { opacity: 1; transform: none; }
+#app .art { position: absolute; inset: 0; z-index: -1; overflow: hidden; } #app .art img { position: absolute; width: 300px; left: 169px; top: -19px; transition: transform 1.2s var(--enter); } #app button:hover > .art img { transform: rotate(14deg); }
+#app .breakouts { background: radial-gradient(44% 88% at -8% 116%, #8a2a9c 10%, #e81ff0 44%, #ff9400 78%, #ffb03c 92%, #ffb03c00 100%), radial-gradient(105% 165% at -4% -8%, #3a2a50, #7d2a96 28%, #e022ee 58%, #ee3fae 78%, #ff8330 100%); }
+#app .web3 { background: #18202f; } #app .hold { background: radial-gradient(110% 130% at 104% 122%, #fbdcff 30%, #f4d4ff 66%, #e9d8ff80 76%, transparent 86%), linear-gradient(100deg, #16302f 2%, #27408f 22%, #5e74d6 42%, #a9b7ec 66%, #e6ecfd); }
+
+#app .trends { margin-top: 38px; } #app .trends > header { display: flex; justify-content: space-between; align-items: baseline; } #app .trends small, #app .list-head small { color: var(--muted); }
+#app .own > .picks + .trends, #app .wallets + .trends { margin-top: 64px; padding-top: 32px; border-top: 1px solid #e8edfc; } #app .trends > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 20px; }
+#app .trends div section { padding: 20px 20px 8px; border: 1px solid #eef2fd; border-radius: 8px; background: #ffffff80; } #app .trends h3 { margin-bottom: 20px; font-size: 12px; line-height: 1.2; text-transform: uppercase; color: var(--muted); }
+#app .trends li + li { border-top: 1px solid #e8edfc; } #app .trends li button { display: grid; grid-template-columns: 24px 1fr 1fr auto; align-items: center; gap: 10px; width: 100%; height: 56px; font-size: 14px; } #app .trends .mark { width: 24px; height: 24px; border-radius: 99px; font-size: 12px; }
+#app .trends li span:not(.chip) { color: #55678a; } #app .trends li b { transition: transform .3s var(--enter); } #app .trends li button:hover b { transform: translateX(3px); }
+
+#app .power { margin-top: 10px; font-size: 14px; color: #18202f99; } #app .power b { margin-left: 6px; color: var(--text); } #app .bands { margin-top: 40px; } #app .mine + .picks { margin-top: 56px; }
+#app .bands li { border-top: 1px solid #e8edfc; } #app .bands li:last-child { border-bottom: 1px solid #e8edfc; }
+#app .bands button { display: grid; grid-template-columns: 44px minmax(110px, 200px) 1fr minmax(96px, auto); align-items: center; gap: 0 16px; width: 100%; padding: 18px 0; } #app .bands .mark { width: 44px; height: 44px; border-radius: 11px; font-size: 18px; }
+#app .bands b { display: block; font-size: 18px; line-height: 1.3; } #app .bands small { display: inline-block; color: var(--muted); } #app .worth { text-align: right; } #app .worth .chip { margin-top: 4px; }
+#app .spark { width: 100%; height: 56px; overflow: visible; fill: none; } #app .ink { fill: none; stroke: url(#stock-ink); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; } #app .wash { fill: url(#stock-wash); fill-opacity: .22; mask: url(#stock-mask); }
+#app .bands.one li { border-top: 0; } #app .bands.one button { grid-template-columns: 44px 1fr auto; padding: 0; } #app .bands.one .spark { grid-area: 2 / 1 / 3 / 4; height: 190px; margin-top: 20px; }
+
+#app .wallets { display: flex; align-items: center; gap: 72px; margin-top: 60px; text-align: center; } #app .wallets b { display: block; font-size: 16px; } #app .wallets small { font-size: 14px; color: #0009; }
+#app .wallet-tile span { display: grid; place-items: center; width: 200px; height: 200px; margin-bottom: 18px; border-radius: 48px; background: linear-gradient(#dcdcdc, #f1f1f1 45%, #f8f8f8); box-shadow: inset 0 0 0 1.5px #fff, inset 0 -10px 24px #fff, 0 2px 8px #0000001f; }
+#app .wallet-tile i { width: 142px; height: 142px; background: linear-gradient(160deg, #fff 70%, #f1f1f1); mask: url(art/silhouette-02.svg) center / contain no-repeat; }
+#app .wallets button span { display: grid; place-items: center; width: 94px; height: 94px; margin: 0 auto 18px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px #e8edfc, 0 6px 14px #374a6c1a; transition: box-shadow .3s; } #app .wallets button:hover span { box-shadow: 0 0 0 1px #cbd4ee, 0 8px 20px #374a6c2e; } #app .wallets .icon { width: 20px; height: 20px; }
+
+#app .own .back { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px 8px 0; font-size: 16px; line-height: 1; } #app .own .back .icon { width: 14px; height: 14px; transition: transform .3s var(--enter); } #app .own .back:hover .icon { transform: translateX(-3px); }
+#app .cover { position: relative; height: 300px; margin-top: 24px; padding: 32px; border-radius: 16px; overflow: hidden; color: #fff; isolation: isolate; } #app .cover h1 { margin: 0; line-height: 1.2; } #app .cover img { width: 560px; left: auto; right: -40px; top: -130px; }
+#app .list-head { display: flex; align-items: center; gap: 10px; margin-top: 32px; font-size: 14px; } #app .list-head small { margin-left: auto; } #app .list-head + .bands { margin-top: 16px; }
+
+#app aside { position: absolute; z-index: 2; top: 16px; right: 16px; width: 48px; height: 142px; display: flex; overflow: hidden; border-radius: 16px; background: #ffffff6b; border: 1px solid #0000000f; box-shadow: 0 4px 18px #18202f0d; backdrop-filter: blur(24px); transition: width .5s var(--resize), height .5s var(--resize), background .4s; }
+#app.unfolded aside { width: var(--panel); height: calc(100% - 64px); } #app.unfolded:not(.beside) aside { background: #ffffffd9; box-shadow: 0 10px 48px #18202f1f; }
+#app .rail { flex: none; width: 46px; padding: 6px 1px; } #app .rail button { display: grid; place-items: center; width: 44px; height: 42px; color: #0009; transition: color .2s; } #app .rail button:hover, #app .rail [aria-pressed=true] { color: #000; } #app .rail :focus-visible { outline-offset: -4px; border-radius: 12px; }
+#app .panel { display: flex; flex-direction: column; flex: none; width: calc(var(--panel) - 48px); opacity: 0; transition: opacity .18s; } #app.unfolded .panel { opacity: 1; transition: opacity .4s .2s; }
+#app .panel header { display: flex; align-items: center; gap: 10px; flex: none; height: 64px; margin: 0 20px; border-bottom: 1px solid #0000000d; } #app .panel h2 { font-size: 24px; padding-top: 4px; } #app .panel .grey use { fill: #18202f1a; } #app .pin { display: grid; place-items: center; width: 36px; height: 36px; margin: 0 -10px 0 auto; border-radius: 9px; } #app .pin[aria-pressed=false] { color: #0009; } #app .pin[aria-pressed=true] .line { fill: currentColor; }
+#app .list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 12px; } #app .list > p { padding: 20px 0; font-size: 14px; color: var(--muted); }
+#app .list li + li { border-top: 1px solid #0000000d; } #app .list li > * { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 2px 14px; width: 100%; padding: 17px 28px 17px 0; font-size: 14px; } #app .list small { grid-column: 2; color: #18202f99; } #app .list b:first-child, #app .list b:first-child + small { grid-column: 1 / 3; }
+#app .list .icon { position: absolute; right: 2px; top: calc(50% - 8px); opacity: 0; transform: translateX(-6px); transition: .3s var(--enter); } #app .list button:hover .icon, #app .list button:focus-visible .icon, #app .next .icon { opacity: 1; transform: none; }
+#app .list li { position: relative; } #app .list .undo { display: block; position: absolute; right: 0; top: 50%; z-index: 1; width: auto; padding: 8px 12px; transform: translateY(-50%); border-radius: 8px; background: #fff; border: 1px solid #e8edfc; font-size: 13px; &:hover { border-color: #c3cdea; } } #app .list li:has(.undo) > :first-child { padding-right: 84px; .icon { display: none; } }
+#app .step-petal { grid-row: 1 / 3; width: 16px; height: 16px; fill: none; stroke: #18202f59; stroke-width: 18; overflow: visible; } #app .done .step-petal { fill: var(--ink); stroke: var(--ink); } #app .next .step-petal { stroke: var(--blue); } #app .list .mark { grid-row: 1 / 3; }
+
+@media (max-width: 1199px) { #app.unfolded aside { height: min(100% - 150px, 560px); } #app .bar { padding: 0 32px; } #app .home { margin-right: 8px; } #app main { padding-right: max(80px, (100vw - 1280px) / 2); } }
+@media (max-width: 760px) { #app nav button { padding: 10px 8px; } #app .find { width: 44px; } #app .find:not(:focus-within) input { padding: 0; } #app .find:not(:focus-within) input::placeholder { opacity: 0; } #app .row { margin-right: 0; } #app .find kbd { display: none; } #app .find:focus-within { width: 180px; } #app main { padding-inline: 20px 72px; } }
+@container (max-width: 860px) { #app .trends > div { gap: 12px; } #app .trends div section { padding-inline: 14px; } #app .trends li button { grid-template-columns: 24px auto 1fr auto; gap: 8px; font-size: 13px; } }
+@container (max-width: 690px) { #app .trends > div, #app .choices { grid-template-columns: 1fr; } #app .choices button { height: 124px; } #app .numbers { grid-template-columns: 1fr 1fr; } #app .wallets { gap: 40px; } #app .own h1 { font-size: 38px; } #app .bands:not(.one) button { grid-template-columns: 44px 1fr auto; } #app .bands:not(.one) .spark { display: none; } }
+
+@media (max-height: 940px) { #app main { padding-top: 48px; } #app .choices { margin: 32px 0; } #app .choices button { height: 130px; } }
+#app .panel h2 { font-weight: 600; }
+
+#app .trends > header button { display: flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--muted); } #app .trends > header button:hover { color: var(--text); } #app .trends > header .icon { width: 16px; height: 16px; transition: transform .3s var(--enter); } #app .trends > header button:hover .icon { transform: translateX(3px); }
+#app .sectors { display: flex; flex-wrap: wrap; gap: 6px; margin: 28px 0 10px; } #app .sectors button { padding: 10px 16px; border-radius: 99px; color: #5a6d92; transition: color .2s, background .2s; } #app .sectors button:hover { color: var(--text); background: var(--page); } #app .sectors [aria-pressed=true] { color: #fff; background: var(--ink); }
+#app main:has(.sectors) { padding-top: 40px; } #app .sectors ~ .bands button { padding: 14px 0; }
+#app .extra-1 { background: radial-gradient(70% 120% at 100% 0, #fff0e8, #ffdecd 30%, #fe9400 62%, transparent 82%), linear-gradient(120deg, #182f2f, #7a4417 55%, #fe9400); }
+#app .extra-2 { background: radial-gradient(90% 140% at 8% 118%, #182f2f 8%, #3e4bf3 48%, #8d96fa 72%, transparent 90%), linear-gradient(120deg, #aad3ff, #e6ecfd); }
+#app .extra-3 { background: radial-gradient(60% 110% at 96% 110%, #f7aaff, #e91fff 42%, transparent 78%), linear-gradient(110deg, #18202f 10%, #3a1a52 60%, #7d2a96); }
+#app .trends h2 small { margin-left: 10px; font-size: 13px; letter-spacing: 0; }
