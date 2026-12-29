@@ -1,4 +1,5 @@
 import { STEPS, CHECKS, SAMPLE, badTin } from './steps.js'
+import { glow } from './glow.js'
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], cv = $('#c'), gl = cv.getContext('webgl2', { antialias: false, alpha: false }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, win = (t, a, b) => { t = clamp((t - a) / (b - a)); return t * t * (3 - 2 * t) }
 const along = (list, v) => { v = clamp(v, 0, list.length - 1); const i = Math.min(list.length - 2, Math.floor(v)); return mix(list[i], list[i + 1], v - i) }
@@ -21,10 +22,10 @@ const steps = $$('.step'), inner = steps.map(e => $('.in', e)), LAST = steps.len
 const spring = (at, w) => ({ at, to: at, v: 0, w }), pull = (f, dt) => { const d = f.at - f.to, e = Math.exp(-f.w * dt), k = f.v + f.w * d; f.at = f.to + (d + k * dt) * e; f.v = (f.v - f.w * k * dt) * e; if (Math.abs(f.at - f.to) < .0004 && Math.abs(f.v) < .001) { f.at = f.to; f.v = 0 } }
 const words = spring(0, 11.5), color = spring(0, 3.6), rail = spring(0, 11.5), tall = steps.map(() => spring(0, 11.5))
 let s = 0, W, H, D, held = false, clock = 0, wide = [], room = 0
-const EDGE = [3.4, 1.02, .94, .86, .78, .68, .60, .52, .45, .37, -.12]
-const MELT = [.55, .52, .50, .48, .46, .43, .40, .37, .34, .30, .25]
-const LIFT = [0, .27, .29, .31, .34, .36, .38, .40, .42, .44, .46]
-const PLACE = [.239, .239, .257, .29, .335, .38, .425, .46, .486, .5, .5]
+const EDGE = [3.4, 1.02, .94, .86, .78, .68, .60, .52, .45, .41, .37, -.12]
+const MELT = [.55, .52, .50, .48, .46, .43, .40, .37, .34, .32, .30, .25]
+const LIFT = [0, .27, .29, .31, .34, .36, .38, .40, .42, .43, .44, .46]
+const PLACE = [.239, .239, .257, .29, .335, .38, .425, .46, .486, .495, .5, .5]
 const GAP = 28, BUTTON = 60
 let beat = 0
 const dots = new Uint8Array(8), far = gl.createBuffer(); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, far); gl.bufferData(gl.PIXEL_PACK_BUFFER, 8, gl.STREAM_READ); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null)
@@ -98,7 +99,7 @@ $('.edit').onclick = () => go(3)
 const tin = get('tin'), show = $('.show'); tin.type = 'password'; show.onclick = () => { const y = tin.type === 'password'; tin.type = y ? 'text' : 'password'; show.textContent = y ? 'Hide' : 'Show' }
 for (const d of $$('.drop')) {
   const f = $('input', d), b = $('b', d), x = $('button', d), l = $('label', d); let url
-  d.set = (name, pic) => { if (url) URL.revokeObjectURL(url); url = pic?.startsWith('blob:') ? pic : null; d.classList.toggle('has', !!name); b.textContent = name || 'Click or drag to upload'; l.style.backgroundImage = pic ? `url("${pic}")` : ''; x.hidden = !name; clear(d.dataset.name); sync() }
+  d.set = (name, pic) => { if (url) URL.revokeObjectURL(url); url = pic?.startsWith('blob:') ? pic : null; d.classList.toggle('has', !!name); b.textContent = 'Click or drag to upload'; $('small', d).textContent = name ? 'Uploaded' : ''; l.style.backgroundImage = pic ? `url("${pic}")` : ''; x.hidden = !name; clear(d.dataset.name); sync() }
   f.onchange = () => { const v = f.files[0]; if (v) d.set(v.name, v.type.startsWith('image/') ? URL.createObjectURL(v) : '') }; x.onclick = () => { f.value = ''; d.set('') }
   d.ondragover = () => d.classList.add('over'); d.ondragleave = d.ondrop = () => d.classList.remove('over')
 }
@@ -132,24 +133,49 @@ $('.other').onclick = () => ask(false)
 let turned = 0, opened = false, timer
 function go(to, quiet) {
   if (!quiet && performance.now() - turned < 260) return; turned = performance.now(); s = clamp(to, 0, LAST); words.to = color.to = s; color.w = s <= 1 && color.at <= 1.01 ? 4.6 : 3.6
-  next.textContent = STEPS[s].go; where.textContent = s && s < LAST ? (W < 760 ? `${s}/9` : `${STEPS[s].name} ${s}/9`) : ''; steps.forEach((e, i) => e.inert = i !== s); back.inert = close.inert = s < 1 || s === LAST; steps[s].scrollTop = 0; if (s === 5) inkSize()
+  next.textContent = STEPS[s].go; where.textContent = s && s < LAST ? [W < 760 ? '' : STEPS[s].name, s === RESULT ? '' : `${s > RESULT ? s - 1 : s}/9`].filter(Boolean).join(' ') : ''; steps.forEach((e, i) => e.inert = i !== s); back.inert = close.inert = s < 1 || s === LAST; steps[s].scrollTop = 0; if (s === 5) inkSize()
   asking++; if (!s) { mail.hidden = false; code.hidden = true }
   clearTimeout(timer); opened = false; $('.opening').hidden = false; $('.open').hidden = true; next.inert = s === LAST
-  if (s === LAST) timer = setTimeout(ready, 2900)
+  shine.stop(); next.ariaDisabled = false; next.classList.remove('busy')
+  if (s === 4) upload(); else uploading++
+  if (s === RESULT) verified ? pass(true) : check()
+  if (s === LAST) approve()
   measure(); if (s) $('h1', steps[s])?.focus({ preventScroll: true })
 }
+let sent = false, uploading = 0
+async function upload() {
+  if (BLANK || sent || calm) return; sent = true; const me = ++uploading, drops = ['front', 'back'].map(n => $(`[data-name=${n}]`)), tell = (d, t) => $('small', d).textContent = t
+  drops.forEach(d => { d.classList.add('wait'); tell(d, '') }); await pause(750)
+  await Promise.all(drops.map(async (d, i) => {
+    await pause(i * 620); d.classList.remove('wait'); if (me !== uploading) return tell(d, 'Uploaded')
+    tell(d, 'Uploading'); $('.id', d).animate([{ opacity: 0, transform: 'translateY(130%) rotate(7deg)' }, { opacity: 1, offset: .3 }, { opacity: 1, transform: 'none' }], { duration: 700, easing: 'cubic-bezier(.1,0,0,1)' })
+    await $('q', d).animate([{ opacity: 1, transform: 'scaleX(0)' }, { opacity: 1, transform: 'scaleX(1)', offset: .85 }, { opacity: 0, transform: 'scaleX(1)' }], { duration: 1050, easing: 'cubic-bezier(.4,0,.3,1)' }).finished; tell(d, 'Uploaded')
+  }))
+}
+const RESULT = 9, result = steps[RESULT], shine = glow($('.light canvas'), calm); let verified = false
+function check() { result.classList.remove('verified'); next.textContent = 'Checking'; next.ariaDisabled = true; next.classList.add('busy'); timer = setTimeout(() => { verified = true; pass() }, calm ? 600 : 2800) }
+function pass(quiet) {
+  result.classList.add('verified'); shine.start(quiet); next.textContent = STEPS[RESULT].go; next.ariaDisabled = false; next.classList.remove('busy'); $('.passed h1').focus({ preventScroll: true }); if (quiet || calm) return
+  const soft = 'cubic-bezier(.333,0,.667,1)'; next.animate([{ opacity: .6 }, { opacity: 1 }], 400)
+  $('.light').animate([{ clipPath: 'inset(24% 0 24% 0 round 16px)', transform: 'scaleX(1.2)' }, { clipPath: 'inset(0 0 0 0 round 19px)', transform: 'none' }], { duration: 760, easing: 'cubic-bezier(.1,0,0,1)' })
+  $('.tile').animate([{ opacity: 0, transform: 'scale(.4) rotate(-70deg)' }, { opacity: 1, transform: 'scale(1.1) rotate(9deg)', offset: .5 }, { transform: 'scale(.98) rotate(-3deg)', offset: .75 }, { opacity: 1, transform: 'none' }], { duration: 1100, easing: 'ease-out' })
+  $('.yes').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 1, offset: .4 }, { strokeDashoffset: 0 }], { duration: 950, easing: soft })
+  $('.proof').animate([{ filter: 'drop-shadow(0 0 0 #ffb84d00)' }, { filter: 'drop-shadow(0 10px 60px #ffb84db0)', offset: .4 }, { filter: 'drop-shadow(0 0 0 #ffb84d00)' }], { duration: 1800, easing: soft })
+  ;[...$('.passed').children].forEach((x, i) => x.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 150 + i * 90, fill: 'backwards', easing: 'cubic-bezier(.1,0,0,1)' }))
+}
+function approve() { const list = $$('.opening li'); list.forEach(x => x.classList.remove('on')); const next = i => { if (i === list.length) return timer = setTimeout(ready, 550); timer = setTimeout(() => { list[i].classList.add('on'); next(i + 1) }, i ? 850 : 1000) }; next(0) }
 function ready() { opened = true; $('.opening').hidden = true; $('.open').hidden = false; next.inert = false; measure(); for (const f of [tall[LAST], rail]) { f.at = f.to; f.v = 0 } if (!calm) { $('.open').animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.1,0,0,1)' }); next.animate([{ opacity: 0 }, { opacity: 1 }], 500) } $('.open h1').focus({ preventScroll: true }) }
-form.onsubmit = e => { e.preventDefault(); if (s === LAST) return opened && restart(); const m = missing(s); if (m.length) return complain(m); if (!s && code.hidden) { turned = performance.now(); return ask(true) } go(s + 1) }
-function restart() { document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 1 : 260, fill: 'forwards' }).finished.then(a => { for (const f of [words, color]) { f.at = f.to = f.v = 0 } go(0, true); measure(true); draw(); a.cancel(); document.body.animate([{ opacity: 0 }, { opacity: 1 }], calm ? 1 : 500) }) }
+form.onsubmit = e => { e.preventDefault(); if (s === LAST) return opened && restart(); if (s === RESULT && !verified) return; const m = missing(s); if (m.length) return complain(m); if (!s && code.hidden) { turned = performance.now(); return ask(true) } go(s + 1) }
+function restart() { document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 1 : 260, fill: 'forwards' }).finished.then(a => { for (const f of [words, color]) { f.at = f.to = f.v = 0 } verified = sent = false; result.classList.remove('verified'); go(0, true); measure(true); draw(); a.cancel(); document.body.animate([{ opacity: 0 }, { opacity: 1 }], calm ? 1 : 500) }) }
 back.onclick = () => go(s - 1); close.onclick = restart
 addEventListener('keydown', e => { if (e.key === 'Escape') s ? s < LAST && go(s - 1) : code.hidden || ask(false) })
 addEventListener('wheel', e => { if (!e.target.closest?.('.step')) steps[s].scrollTop += e.deltaY }, { passive: true })
 const BLANK = new URLSearchParams(location.search).has('blank')
 function fill(s) {
   const st = steps[s]; $$('input, select', st).forEach(e => { if (SAMPLE[e.name] && !e.value) { e.value = SAMPLE[e.name]; clear(e.name) } }); sync()
-  if (s === 4) for (const n of ['front', 'back']) $(`[data-name=${n}]`).set('Sample ID', 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112"><rect width="220" height="112" fill="#e6ecfd"/><circle cx="196" cy="108" r="66" fill="#f7aaff" opacity=".55"/><text x="14" y="24" font-family="sans-serif" font-size="11" fill="#182f2f">SAMPLE</text></svg>`))
+  if (s === 4) for (const n of ['front', 'back']) { const d = $(`[data-name=${n}]`); d.classList.add('has', 'demo'); $('small', d).textContent = 'Uploaded' }
   if (s === 5) { tab(false); const w = 600; strokes = [Array.from({ length: 60 }, (_, i) => [w * .08 + i * 3.2, 42 + Math.sin(i * .55) * (20 - i * .26) - i * .1])]; ink(); get('certify').checked = true }
-  if (s === 6) $('[name=funds]').checked = true; if (s === 9) for (const n of ['securities', 'crypto', 'apply4', 'accurate', 'esign']) get(n).checked = true
+  if (s === 6) $('[name=funds]').checked = true; if (s === 10) for (const n of ['securities', 'crypto', 'apply4', 'accurate', 'esign']) get(n).checked = true
   $$('em.no', st).forEach(e => e.remove()); $$('[aria-invalid]', st).forEach(e => e.removeAttribute('aria-invalid')); sync()
 }
 new ResizeObserver(() => measure()).observe(form); inner.forEach(e => new ResizeObserver(() => measure()).observe(e)); addEventListener('resize', size)
