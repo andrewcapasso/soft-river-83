@@ -72,7 +72,7 @@ async function inside() {
     el.style.zIndex = 31; el.inert = true; el.classList.add('opens')
     await move($('.panel', el), [{}, { inset: '0px', borderRadius: '0px' }], { duration: 850, easing: EASE.big })
   }
-  if (mine === run) { store.reset(SAMPLE_YEAR); go('app/balance') }
+  if (mine === run) { store.reset(SAMPLE_YEAR); document.querySelector('#app').offsetHeight; go('app/balance') }
 }
 addEventListener('arrived', ({ detail: d }) => { if (d.name === 'signin' && d.from && d.from !== 'signin') $('.main', el).focus({ preventScroll: true }) })
 

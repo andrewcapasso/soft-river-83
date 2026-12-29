@@ -110,3 +110,4 @@
 #app .extra-2 { background: radial-gradient(90% 140% at 8% 118%, #182f2f 8%, #3e4bf3 48%, #8d96fa 72%, transparent 90%), linear-gradient(120deg, #aad3ff, #e6ecfd); }
 #app .extra-3 { background: radial-gradient(60% 110% at 96% 110%, #f7aaff, #e91fff 42%, transparent 78%), linear-gradient(110deg, #18202f 10%, #3a1a52 60%, #7d2a96); }
 #app .trends h2 small { margin-left: 10px; font-size: 13px; letter-spacing: 0; }
+[data-at=signin] #app :is(.banner, .glow) { transition: none; }     
