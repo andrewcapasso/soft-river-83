@@ -112,19 +112,37 @@ pad.onpointerdown = e => { pad.setPointerCapture(e.pointerId); strokes.push([spo
 const tab = y => { typed.hidden = !y; pad.hidden = y; drawTab.ariaSelected = !y; typeTab.ariaSelected = y; clear('signature'); y ? typed.focus({ preventScroll: true }) : inkSize() }
 drawTab.onclick = () => tab(false); typeTab.onclick = () => tab(true); $('.clear').onclick = () => { strokes = []; typed.value = ''; ink(); sync() }
 
+const CODE = '402918', mail = $('.email'), code = $('.code'), digits = $$('.digits b'), pause = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 300) : ms))
+let asking = 0
+async function ask(on) {
+  const me = ++asking, here = () => me === asking && s === 0, [out, into] = on ? [mail, code] : [code, mail]
+  if (into.hidden) {
+    digits.forEach(b => b.textContent = ''); if (!calm) await out.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateY(${on ? -18 : 18}px)` }], { duration: 150, easing: 'ease-in' }).finished
+    if (me !== asking) return
+    out.hidden = true; into.hidden = false; measure(); if (!calm) into.animate([{ opacity: 0, transform: `translateY(${on ? 26 : -26}px)` }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.1,0,0,1)' })
+    $(on ? 'h1' : 'input', into).focus({ preventScroll: true })
+  }
+  if (!on) return
+  await pause(700)
+  for (const [i, b] of digits.entries()) { if (!here()) return; b.textContent = CODE[i]; if (!calm) b.animate([{ opacity: 0, transform: 'translateY(45%)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.1,0,0,1)' }); await pause(90) }
+  await pause(600); if (here()) go(1)
+}
+$('.other').onclick = () => ask(false)
+
 let turned = 0, opened = false, timer
 function go(to, quiet) {
   if (!quiet && performance.now() - turned < 260) return; turned = performance.now(); s = clamp(to, 0, LAST); words.to = color.to = s; color.w = s <= 1 && color.at <= 1.01 ? 4.6 : 3.6
   next.textContent = STEPS[s].go; where.textContent = s && s < LAST ? (W < 760 ? `${s}/9` : `${STEPS[s].name} ${s}/9`) : ''; steps.forEach((e, i) => e.inert = i !== s); back.inert = close.inert = s < 1 || s === LAST; steps[s].scrollTop = 0; if (s === 5) inkSize()
+  asking++; if (!s) { mail.hidden = false; code.hidden = true }
   clearTimeout(timer); opened = false; $('.opening').hidden = false; $('.open').hidden = true; next.inert = s === LAST
   if (s === LAST) timer = setTimeout(ready, 2900)
   measure(); if (s) $('h1', steps[s])?.focus({ preventScroll: true })
 }
 function ready() { opened = true; $('.opening').hidden = true; $('.open').hidden = false; next.inert = false; measure(); for (const f of [tall[LAST], rail]) { f.at = f.to; f.v = 0 } if (!calm) { $('.open').animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.1,0,0,1)' }); next.animate([{ opacity: 0 }, { opacity: 1 }], 500) } $('.open h1').focus({ preventScroll: true }) }
-form.onsubmit = e => { e.preventDefault(); if (s === LAST) return opened && restart(); const m = missing(s); m.length ? complain(m) : go(s + 1) }
+form.onsubmit = e => { e.preventDefault(); if (s === LAST) return opened && restart(); const m = missing(s); if (m.length) return complain(m); if (!s && code.hidden) { turned = performance.now(); return ask(true) } go(s + 1) }
 function restart() { document.body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm ? 1 : 260, fill: 'forwards' }).finished.then(a => { for (const f of [words, color]) { f.at = f.to = f.v = 0 } go(0, true); measure(true); draw(); a.cancel(); document.body.animate([{ opacity: 0 }, { opacity: 1 }], calm ? 1 : 500) }) }
 back.onclick = () => go(s - 1); close.onclick = restart
-addEventListener('keydown', e => { if (e.key === 'Escape' && s && s < LAST) go(s - 1) })
+addEventListener('keydown', e => { if (e.key === 'Escape') s ? s < LAST && go(s - 1) : code.hidden || ask(false) })
 addEventListener('wheel', e => { if (!e.target.closest?.('.step')) steps[s].scrollTop += e.deltaY }, { passive: true })
 const BLANK = new URLSearchParams(location.search).has('blank')
 function fill(s) {

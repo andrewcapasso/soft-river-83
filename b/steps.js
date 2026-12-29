@@ -30,7 +30,7 @@ const drop = (name, label) => `<div class="drop" data-name="${name}"><span>${lab
 const agree = v => v[0].replace('[your legal entity]', ENTITY) + link(v[3], v[1]) + v[2]
 
 export const STEPS = [
-  { name: 'Sign in', go: 'Continue', html: `<h1>You don’t have to pick between innovation & integrity.</h1>${field('Email', 'email', 'rose@example.com', 'type="email"')}` },
+  { name: 'Sign in', go: 'Continue', html: `<div class="email"><h1>You don’t have to pick between innovation & integrity.</h1>${field('Email', 'email', 'rose@example.com', 'type="email"')}</div><div class="code" hidden><h1 tabindex="-1">Enter your code</h1><p class="digits" role="img" aria-label="Sample code">${'<b></b>'.repeat(6)}</p><p>Sample code</p><button type="button" class="other">Back</button></div>` },
   { name: 'Country', go: 'Next', html: `<h1 tabindex="-1">First of all, select your country of residence</h1>
     <p>To set up your regulated brokerage account, we’ll need your legal name and home address — just like any financial institution. This helps us keep your account secure and compliant.</p>
     ${pick('Country', 'country', 'Select your country', COUNTRIES)}` },
