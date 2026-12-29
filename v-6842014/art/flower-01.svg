@@ -1,0 +1,32 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="flower-01-repeat-group-8-inner" data-figma-trr="r6u2.73-0f">
+<path d="M128.992 118.151H176.385C228.644 118.151 271.008 75.7868 271.008 23.5279L223.615 23.5279C171.356 23.5279 128.992 65.8921 128.992 118.151Z" fill="url(#paint0_radial_1_10679)"/>
+</g>
+<use xlink:href="#flower-01-repeat-group-8-inner" transform="translate(273.205 -73.2052) rotate(60)"/>
+<use xlink:href="#flower-01-repeat-group-8-inner" transform="translate(473.205 126.795) rotate(120)"/>
+<use xlink:href="#flower-01-repeat-group-8-inner" transform="translate(400 400) rotate(-180)"/>
+<use xlink:href="#flower-01-repeat-group-8-inner" transform="translate(126.795 473.205) rotate(-120)"/>
+<use xlink:href="#flower-01-repeat-group-8-inner" transform="translate(-73.205 273.205) rotate(-60)"/>
+<g id="flower-01-repeat-group-2-inner" data-figma-trr="r6u2.73-0f">
+<path d="M158.718 152.415H186.27C216.652 152.415 241.281 127.786 241.281 97.4045L213.729 97.4045C183.347 97.4045 158.718 122.034 158.718 152.415Z" fill="url(#paint1_radial_1_10679)"/>
+</g>
+<use xlink:href="#flower-01-repeat-group-2-inner" transform="translate(273.205 -73.2046) rotate(60)"/>
+<use xlink:href="#flower-01-repeat-group-2-inner" transform="translate(473.204 126.795) rotate(120)"/>
+<use xlink:href="#flower-01-repeat-group-2-inner" transform="translate(399.999 400) rotate(-180)"/>
+<use xlink:href="#flower-01-repeat-group-2-inner" transform="translate(126.794 473.205) rotate(-120)"/>
+<use xlink:href="#flower-01-repeat-group-2-inner" transform="translate(-73.2053 273.205) rotate(-60)"/>
+<defs>
+<radialGradient id="paint0_radial_1_10679" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(128.992 118.151) rotate(-33.675) scale(170.652 85.2488)">
+<stop offset="0.0967346" stop-color="#182F2F"/>
+<stop offset="0.412449" stop-color="#3E4BF3"/>
+<stop offset="0.751604" stop-color="#E91FFF"/>
+<stop offset="1" stop-color="#F7AAFF"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1_10679" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(158.718 152.415) rotate(-33.675) scale(99.2117 52.5049)">
+<stop offset="0.0967346" stop-color="#182F2F"/>
+<stop offset="0.362803" stop-color="#3E4BF3"/>
+<stop offset="0.713622" stop-color="#E91FFF"/>
+<stop offset="1" stop-color="#F7AAFF"/>
+</radialGradient>
+</defs>
+</svg>

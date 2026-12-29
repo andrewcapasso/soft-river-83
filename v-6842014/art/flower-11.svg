@@ -1,0 +1,30 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_1_10730)">
+<g id="flower-11-petal-flower-design-inner" data-figma-trr="r6u1.3-0f">
+<path d="M119.383 37.8135L220.718 104.726C238.733 116.622 261.922 117.317 280.617 106.524L280.617 106.524L236.932 30.8587C222.365 5.6289 190.102 -3.0161 164.872 11.5503L119.383 37.8135Z" fill="url(#paint0_radial_1_10730)"/>
+<path d="M175.961 148.637L252.536 132.97C266.149 130.185 277.019 119.948 280.615 106.527L280.615 106.527L226.296 91.9716C208.183 87.1184 189.565 97.8679 184.712 115.98L175.961 148.637Z" fill="url(#paint1_radial_1_10730)"/>
+</g>
+<use xlink:href="#flower-11-petal-flower-design-inner" transform="translate(273.205 -73.2049) rotate(60)"/>
+<use xlink:href="#flower-11-petal-flower-design-inner" transform="translate(473.205 126.795) rotate(120)"/>
+<use xlink:href="#flower-11-petal-flower-design-inner" transform="translate(400 400.001) rotate(-180)"/>
+<use xlink:href="#flower-11-petal-flower-design-inner" transform="translate(126.795 473.206) rotate(-120)"/>
+<use xlink:href="#flower-11-petal-flower-design-inner" transform="translate(-73.2053 273.205) rotate(-60)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_1_10730" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(119.383 36.9097) rotate(33.5368) scale(173.271 129.849)">
+<stop stop-color="#FDE7FF"/>
+<stop offset="0.293187" stop-color="#F7AAFF"/>
+<stop offset="0.707535" stop-color="#FFDB01"/>
+<stop offset="1" stop-color="#182F2F"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1_10730" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(175.961 149.95) rotate(-11.5206) scale(111.999 74.5337)">
+<stop stop-color="#FDE7FF"/>
+<stop offset="0.49247" stop-color="#F7AAFF"/>
+<stop offset="0.71377" stop-color="#FFDB01"/>
+<stop offset="1" stop-color="#182F2F"/>
+</radialGradient>
+<clipPath id="clip0_1_10730">
+<rect width="400" height="400" fill="white"/>
+</clipPath>
+</defs>
+</svg>
