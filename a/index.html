@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petal</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="signin.css">
+<link rel="stylesheet" href="claim.css">
+<link rel="stylesheet" href="kyc.css">
+<style>
+#demo { position: fixed; left: 32px; bottom: 14px; z-index: 50; font-size: 13px; color: #182f2fa8; pointer-events: none; transition: color .5s; }
+[data-at=claim] #demo { color: #ffffffb0; }
+#transfer { background: #fff; display: grid; place-items: center; text-align: center; }
+#transfer p { color: #182f2fa8; }
+#transfer h1 { max-width: 480px; margin: 8px 0 28px; font-size: 44px; line-height: 1.12; color: #182f2f; outline: 0; text-wrap: balance; }
+#transfer .main { width: 200px; margin: 0 auto; }
+@media (max-width: 760px) { #demo { left: 20px; bottom: 5px; font-size: 11px; } #transfer h1 { font-size: 36px; } }
+</style>
+<body>
+<div id="stage"></div>
+<p id="demo">Demo with sample details. Nothing is saved or sent.</p>
+<script type="module" src="main.js"></script>
+</html>
