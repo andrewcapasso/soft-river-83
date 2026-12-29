@@ -1,8 +1,8 @@
 #sample { position: fixed; left: 32px; bottom: 18px; z-index: 59; font-size: 13px; color: #182f2fa8; pointer-events: none; opacity: 0; transition: opacity .3s; } [data-at=signin]:not(:has(#signin.opens)) #sample { opacity: 1; }
-#i-side::after { content: "Demo, made-up money"; flex: none; font-size: 12px; text-align: center; color: #8fa1a1; }     @media (max-width: 760px) {
+#i-side::after { content: "Test money"; flex: none; font-size: 12px; text-align: center; color: #8fa1a1; }     @media (max-width: 760px) {
   #sample { left: 0; right: 0; bottom: 44px; text-align: center; font-size: 11px; }
-  [data-at=signin] #demo { right: 50%; bottom: 10px; transform: translateX(50%); }
+  [data-at=signin] #rehearsal { right: 50%; bottom: 10px; transform: translateX(50%); }
   #app aside { display: none; } #app main { padding-inline: 20px; } #app .numbers dd { font-size: 22px; }
   .charts .switch { padding: 4px; } .charts .switch button { padding-inline: 13px; font-size: 14px; }
-  #demo > button { padding: 5px 11px; font-size: 11px; } [data-at=app] #demo { right: 50%; bottom: 3px; transform: translateX(50%); }
+  #rehearsal > button { padding: 5px 11px; font-size: 11px; } [data-at=app] #rehearsal { right: 50%; bottom: 3px; transform: translateX(50%); }
 }

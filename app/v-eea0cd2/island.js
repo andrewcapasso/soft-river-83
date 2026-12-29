@@ -14,7 +14,7 @@ import { rose } from './desk.js'
 import { watchlist, html as WATCHLIST } from './watch.js'
 import { tools, html as DESK, segs, OF as THEIRS, WATCH, TAG } from './tools.js'
 
-const ADDRESS = '0xPetalDemo00000000000000000000000000'
+const ADDRESS = '0xPetalRehearsal00000000000000000000000000'
 const PETAL = 'M13.52 47.18h-.1c-.11 0-.22-.03-.32-.09C-4.23 36.23-4.23 10.95 13.1.09 13.2.03 13.31 0 13.42 0h.1c.11 0 .22.03.32.09 17.33 10.86 17.33 36.14 0 47-.1.06-.21.09-.32.09Z'
 const svg = (d, size = 16) => `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><path d="${d}"/></svg>`
 const DOWN = '<svg class="i-down" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>', NEXT = svg('m6 3 5 5-5 5'), BACK = svg('M14 8H2m5-5L2 8l5 5'), TICK = svg('m3 8.5 3.5 3.5L13 4.5')
@@ -522,7 +522,7 @@ heads.forEach((b, i) => { b.onclick = () => turn(b); b.onkeydown = e => { if (/^
 $('#i-orders').addEventListener('keydown', e => e.repeat && e.preventDefault()); on('#i-orders', e => { const b = e.target.closest('[data-id]'); if (!b) return; cancelOrder(b.dataset.id); changed = performance.now(); ($('#i-orders button') || $('#i-orders')).focus({ preventScroll: true }) })
 addEventListener('keydown', e => {
   if (off) return
-  const menu = e.target.closest?.('.find, #demo')?.querySelector('[aria-expanded=true]')
+  const menu = e.target.closest?.('.find, #rehearsal')?.querySelector('[aria-expanded=true]')
   if (e.key === 'Escape' && (closeMenu() || step === 'watch' && state === 'open' && list.escape())) return e.stopImmediatePropagation()
   if (e.key === 'Escape' && !menu && (state === 'open' || state === 'full')) { e.stopImmediatePropagation(); if (state !== 'full' || step === 'review' || step === 'time' || !term.small()) back() }
   const typing = e.target.closest?.('input, textarea, select, [contenteditable]')

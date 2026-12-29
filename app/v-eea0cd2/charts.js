@@ -59,7 +59,7 @@ const mover = x => x.id === 'cash' && x.gain ? 'Sold' : x.name
 const percent = x => x.share ? x.share + '%' : '<1%'
 const YEARS = 30, grow = (total, years, add, rate) => total * (1 + rate) ** years + add * 12 * ((1 + rate) ** years - 1) / rate
 const spring = (v, k = 60, d = 14, near = .05) => ({ v, to: v, s: 0, k, d, near })
-const pull = (p, dt) => { p.s += ((p.to - p.v) * p.k - p.s * p.d) * dt; p.v += p.s * dt }
+const pull = (p, dt, brisk) => { p.s += ((p.to - p.v) * (brisk ? 132 : p.k) - p.s * (brisk ? 23 : p.d)) * dt; p.v += p.s * dt }
 const still = p => Math.abs(p.to - p.v) < p.near && Math.abs(p.s) < p.near * 8
 const jump = p => { p.v = p.to; p.s = 0 }
 const linear = hex => [1, 3, 5].map(i => (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2)
@@ -87,6 +87,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
 
   const BLEED = 32, UNDER = 120, HAZE = 8
   let p, G, view = views[0], pick = '', reading = 1, add = 0, touched = false, held = null, raf = 0, before = 0, watching = false, tabSpots = []
+  let hurry = 0, sunk = 0, hidden = '', veil = 0
   let t = 0, since = 0, until = 0, beat = -9, slabs = [], was = null
   const S = {
     curl: spring(0, 34, 10.4, .0005), rise: spring(0, 38, 11), flat: spring(1, 70, 17, .001), reach: spring(1, 220, 28, .0005), named: spring(0, 90, 18, .002),
@@ -151,9 +152,12 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
   }
 
 
+  const edge = id => { const i = p.pieces.findIndex(x => x.id === id); if (i < 0) return -(view === 'Split' ? G.arch.len : G.W) / 2; const q = (view === 'Split' ? G.bent : G.flat)[i]; return q.x + q.l / 2 }
+
+
   function aim() {
     for (const s of slabs) {
-      if (s.gone) { s.l.to = 0; s.seen.to = 0; continue }
+      if (s.gone) { s.l.to = 0; s.seen.to = 0; if (s.after !== undefined && view !== 'Movers') s.x.to = edge(s.after); continue }
       const i = p.pieces.findIndex(x => x.id === s.id)
       if (t >= s.due) { const q = place(i); for (const a of ['x', 'l', 'h', 'y', 'flip']) s[a].to = q[a]; s.seen.to = 1; s.nudge.to = G.nudge[i] }
       s.fade.to = +(!!pick && pick !== s.id && (view === 'Split' || view === 'Movers'))
@@ -176,8 +180,8 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
     if (m.to !== m.goal) { if (m.goal !== null) m.last = t < 1.6 ? m.last : .5; m.from = m.v; m.goal = m.to; m.began = t; until = Math.max(until, t + m.last + .05) }
     m.v = dt ? mix(m.from, m.goal, out((t - m.began) / m.last)) : m.goal
   }
-  function tick(dt) { t += dt; aim(); every().forEach(q => pull(q, dt)); slabs = slabs.filter(s => !s.gone || s.l.v > 1); count(dt) }
-  function finish() { t = Math.max(t, until) + 5; aim(); every().forEach(jump); slabs = slabs.filter(s => !s.gone); was = null; big.goal = null; big.from = big.v; count(0) }
+  function tick(dt) { t += dt; aim(); every().forEach(q => pull(q, dt, t < hurry)); slabs = slabs.filter(s => !s.gone || s.l.v > 1); count(dt) }
+  function finish() { t = Math.max(t, until) + 5; aim(); every().forEach(jump); slabs = slabs.filter(s => !s.gone); was = null; big.goal = null; count(0); big.from = big.v }
   function frame(time) {
     raf = 0; if (!el.isConnected) return
     const dt = Math.min(.05, (time - (before || time - 16)) / 1000), n = Math.max(1, Math.ceil(dt * 240)); before = time
@@ -218,7 +222,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
     return path
   }
   function pieces() {
-    const deep = 1 - clamp(S.flat.v), drawn = slabs.filter(s => s.l.v > .6).map(s => ({ s, path: outline(s) })), scale = mix(1, G.arch.u, clamp(S.curl.v))
+    const deep = 1 - clamp(S.flat.v), drawn = slabs.filter(s => s.l.v > .6 && (s.id !== hidden || veil > 0)).map(s => ({ s, path: outline(s) })), scale = mix(1, G.arch.u, clamp(S.curl.v))
 
     g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, glow.width, glow.height); g.setTransform(1 / HAZE, 0, 0, 1 / HAZE, BLEED / HAZE - 4000, BLEED / HAZE); g.shadowOffsetX = 4000; g.shadowBlur = 100 / HAZE * scale; g.fillStyle = '#000'
     for (const { s, path } of drawn) { g.shadowColor = css(blend(s.average, WHITE, clamp(s.fade.v) * .75)); g.fill(path) }
@@ -228,7 +232,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
       const low = s.y.v - s.h.v / 2, high = s.y.v + s.h.v / 2, y = S.rise.v + 1 / c
       const fill = round ? k.createRadialGradient(G.W / 2, y, Math.max(0, 1 / c + low), G.W / 2, y, Math.max(1, 1 / c + high)) : k.createLinearGradient(0, S.rise.v - low, 0, S.rise.v - high)
       shade(s, clamp(S.flat.v), clamp(s.fade.v), clamp(s.flip.v)).forEach((x, i) => fill.addColorStop(i / 12, x))
-      k.fillStyle = fill; k.fill(path)
+      k.fillStyle = fill; if (s.id === hidden) k.globalAlpha = veil; k.fill(path); k.globalAlpha = 1
     }
   }
   function grid(a, base, lines) {
@@ -246,7 +250,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
   }
 
   function performance(a, drawn) {
-    const { W, top, base } = G, X = i => i / POINTS * W, Y = v => mix(base - 10, top + 20, (v - S.low.v) / (S.high.v - S.low.v || 1))
+    const { W, top, base } = G, X = i => i / POINTS * W, Y = v => mix(mix(base - 10, top + 20, (v - S.low.v) / (S.high.v - S.low.v || 1)), G.strip, sunk); a *= 1 - clamp((sunk - .35) / .6)
     const skip = Math.ceil(34 * p.ticks.length / W) || 1
     grid(a, base, p.days ? [...p.ticks.filter(q => X(q.i) < W - 12).map((q, i) => [X(q.i), i % skip ? '' : q.name]), [W]] : [...Array.from({ length: 13 }, (_, i) => [W * i / 12, i === 12 && 'Today', 'right'])])
     const n = drawn * POINTS, end = Math.min(n, clamp(S.reach.v) * POINTS); if (end < .5) return
@@ -256,7 +260,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
     const x = X(end), y = Y(height(end))
     if (!p.days) {
       k.save(); k.beginPath(); line(0, end); k.lineTo(x, base); k.lineTo(0, base); k.clip()
-      const deep = base - y, f = k.createLinearGradient(0, y, 0, base), h = k.createRadialGradient(0, 0, 0, 0, 0, deep)
+      const deep = Math.max(1, base - y), f = k.createLinearGradient(0, y, 0, base), h = k.createRadialGradient(0, 0, 0, 0, 0, deep)
       f.addColorStop(0, 'rgba(62,75,243,.09)'); f.addColorStop(1, 'rgba(62,75,243,0)'); h.addColorStop(0, 'rgba(233,31,255,.17)'); h.addColorStop(1, 'rgba(233,31,255,0)')
       k.globalAlpha = a; k.fillStyle = f; k.fillRect(0, 0, x, base); k.save(); k.translate(x, y); k.scale(Math.min(3, x / deep), 1); k.fillStyle = h; k.fillRect(-deep, 0, deep, deep); k.restore(); k.restore()
     }
@@ -383,9 +387,10 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
   const size = new ResizeObserver(room), zoomed = () => { if (G) room() }
   function watch() { if (watching) return; watching = true; size.observe(plot); addEventListener('resize', zoomed); document.fonts.load('400 20px "PP Mori"').then(() => { if (G && watching) { measure(); wake(.1) } }) }
 
-  function update(state, landed) {
+  function update(state, { landed, only = stocksOnly, tab } = {}) {
+    const turned = only !== stocksOnly; stocksOnly = only; if (tab) hurry = t + 1.2
     const next = portfolio(state, { stocksOnly }), old = p, fresh = !old
-    if (old && JSON.stringify([old.pieces, old.days]) === JSON.stringify([next.pieces, next.days])) return watch()
+    if (old && !turned && JSON.stringify([old.pieces, old.days]) === JSON.stringify([next.pieces, next.days])) return watch()
     if (old) { was = { worth: old.worth.map((_, i) => worth(i)), put: old.put.map((_, i) => put(i)) }; S.change.v = 0; S.change.s = 0 }
     p = next; const all = [...p.worth, ...p.put]; p.low = Math.min(...all); p.high = Math.max(...all)
     if (!p.pieces.some(x => x.id === pick)) pick = ''
@@ -393,13 +398,35 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
     value()
     if (fresh) { big.v = big.from = p.total * .69; if (calm) S.reach.v = 1 }
     if (landed && isTotal()) { big.v = big.from = big.goal = big.to = p.total; beat = t }
+    if (tab) { big.v = big.from = big.goal = big.to = view === 'Movers' ? p.gain : view === 'Future' ? grow(p.total, YEARS, add, .07) : p.total; number.textContent = money(big.v, view === 'Movers', exact(big.v)) }
     const by = Object.fromEntries(slabs.map(s => [s.id, s]))
     slabs = [...p.pieces.map((x, i) => by[x.id] ? Object.assign(by[x.id], { gone: false }) : { id: x.id, x: spring(0), l: spring(.02), h: spring(.02), y: spring(0), fade: spring(0, 90, 18, .002), flip: spring(0, 90, 18, .002), seen: spring(0, 90, 18, .002), nudge: spring(0, 60, 15, .0005), due: t + (fresh ? .15 + i * .05 : 0), born: !fresh,
       a: linear(x.base), b: linear(x.main), c: linear(x.tint), average: [0, 1, 2].map(j => linear(x.base)[j] * .25 + linear(x.main)[j] * .5 + linear(x.tint)[j] * .25) }), ...slabs.filter(s => !p.pieces.some(x => x.id === s.id)).map(s => Object.assign(s, { gone: true }))]
-    if (G) { measure(); slabs.forEach(s => { if (s.born && !s.gone) { s.x.v = place(p.pieces.findIndex(x => x.id === s.id)).x } s.born = false }); wake(.9) } else room()
+
+    const beside = (list, i, others) => list.slice(0, i).reverse().find(x => others.some(y => y.id === x.id))?.id || '', slides = tab && !fresh && view !== 'Movers'
+    if (G) {
+      measure()
+      slabs.forEach(s => {
+        const i = p.pieces.findIndex(x => x.id === s.id)
+        if (s.born && !s.gone) { const q = place(i), n = slides && slabs.find(x => x.id === beside(p.pieces, i, old.pieces)); s.x.v = !slides ? q.x : n ? n.x.v + n.l.v / 2 : -(view === 'Split' ? G.arch.len : G.W) / 2; if (slides) s.h.v = q.h }
+        s.after = !s.gone ? undefined : slides ? beside(old.pieces, old.pieces.findIndex(x => x.id === s.id), p.pieces) : s.after; s.born = false
+      })
+      wake(.9); if (turned && !tab) { finish(); render() }
+    } else room()
     speak(); watch()
   }
   function leave() { cancelAnimationFrame(raf); raf = 0; watching = false; size.disconnect(); removeEventListener('resize', zoomed); if (held) held = null; if (G) { finish(); render() } }
   mark()
-  return { el, update, leave, total: () => p && isTotal() ? number : null }
+
+  function where(id, final) {
+    const i = p ? p.pieces.findIndex(x => x.id === id) : -1, s = slabs.find(x => x.id === id); if (!G || i < 0 || !s) return null
+    if (final) {
+      const q = place(i); if (view === 'Performance' || view === 'Future') return { x: G.W / 2 + q.x - q.l / 2, y: (view === 'Future' ? G.laterStrip : G.strip) - 6.5, w: q.l, h: 13 }
+      const [x, y] = land(q.x, q.y), a = Math.min(q.l, q.h); return { x: x - a / 2, y: y - a / 2, w: a, h: a, melts: true }
+    }
+    const [x, y] = land(s.x.v, s.y.v), w = mix(s.l.v, Math.min(s.l.v, s.h.v), clamp(S.curl.v)); return { x: x - w / 2, y: y - s.h.v / 2, w, h: s.h.v }
+  }
+  const hide = (id, shows = 0) => { if (hidden === id && veil === shows) return; hidden = id; veil = shows; if (!raf && G && p) render() }
+  const sink = v => { sunk = v; canvas.style.opacity = 1 - soft(.3, .95, v); if (!raf && G && p) render() }
+  return { el, update, leave, sink, where, hide, strip: () => G ? G.strip : 0, total: () => p && isTotal() ? number : null }
 }

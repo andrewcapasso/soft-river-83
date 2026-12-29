@@ -5,27 +5,34 @@
 <title>Petal</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<link rel="preload" as="font" type="font/woff2" href="fonts/PPMori-Regular.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="v-eea0cd2/fonts/PPMori-Regular.woff2" crossorigin>
 <link rel="icon" href="art/petal-symbol.svg">
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="signin.css">
-<link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="charts.css">
-<link rel="stylesheet" href="stock.css">
-<link rel="stylesheet" href="picks.css">
-<link rel="stylesheet" href="island.css">
-<link rel="stylesheet" href="lands.css">
-<link rel="stylesheet" href="terminal.css">
-<link rel="stylesheet" href="ticket.css">
-<link rel="stylesheet" href="bar.css">
-<link rel="stylesheet" href="tools.css">
-<link rel="stylesheet" href="watch.css">
-<link rel="stylesheet" href="candles.css">
-<link rel="stylesheet" href="company.css">
-<link rel="stylesheet" href="desk.css">
-<link rel="stylesheet" href="online.css">
+<link rel="stylesheet" href="v-eea0cd2/base.css">
+<link rel="stylesheet" href="v-eea0cd2/signin.css">
+<link rel="stylesheet" href="v-eea0cd2/claim.css">
+<link rel="stylesheet" href="v-eea0cd2/app.css">
+<link rel="stylesheet" href="v-eea0cd2/charts.css">
+<link rel="stylesheet" href="v-eea0cd2/stock.css">
+<link rel="stylesheet" href="v-eea0cd2/picks.css">
+<link rel="stylesheet" href="v-eea0cd2/tabs.css">
+<link rel="stylesheet" href="v-eea0cd2/kyc.css">
+<link rel="stylesheet" href="v-eea0cd2/island.css">
+<link rel="stylesheet" href="v-eea0cd2/lands.css">
+<link rel="stylesheet" href="v-eea0cd2/terminal.css">
+<link rel="stylesheet" href="v-eea0cd2/ticket.css">
+<link rel="stylesheet" href="v-eea0cd2/bar.css">
+<link rel="stylesheet" href="v-eea0cd2/tools.css">
+<link rel="stylesheet" href="v-eea0cd2/watch.css">
+<link rel="stylesheet" href="v-eea0cd2/candles.css">
+<link rel="stylesheet" href="v-eea0cd2/company.css">
+<link rel="stylesheet" href="v-eea0cd2/desk.css">
+<link rel="stylesheet" href="v-eea0cd2/online.css">
 <body>
+<script>
+const PERSONAL = '[type=email], [type=file], [name=email], [name=visaend], [name=first], [name=middle], [name=last], [name=born], [name=street], [name=apt], [name=city], [name=zip], [name=state], [name=phone], [name=tin], [name=employer], [name=job], [name=estreet], [name=eapt], [name=ecity], [name=ezip], [name=typed], [name=context]'
+for (const kind of ['focusin', 'pointerdown', 'beforeinput', 'paste', 'drop']) addEventListener(kind, e => { const x = e.target; if (!x.matches?.(PERSONAL)) return; if (x.type === 'file') x.disabled = true; else if (x.tagName !== 'SELECT') x.readOnly = true; if (kind !== 'focusin' && kind !== 'pointerdown') e.preventDefault() }, true)
+</script>
 <p id="sample">Demo with sample details. Nothing you type leaves this page.</p>
 <div id="stage"></div>
-<script type="module" src="main.js"></script>
+<script type="module" src="v-eea0cd2/main.js"></script>
 </html>

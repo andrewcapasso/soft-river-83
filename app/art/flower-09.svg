@@ -1,0 +1,30 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_1_10722)">
+<g id="flower-09-petal-flower-design-inner" data-figma-trr="r6u2-0f">
+<path d="M200.054 4.23853L199.994 4.25665C164.086 15.4628 139.632 48.7068 139.632 86.3184V94.7215C139.632 98.8898 143.015 102.273 147.183 102.273H252.817C256.985 102.273 260.368 98.8898 260.368 94.7215V86.2882C260.368 48.6886 235.938 15.4568 200.048 4.23853H200.054Z" fill="url(#paint0_radial_1_10722)"/>
+<path d="M200.032 76.012L199.996 76.0228C178.483 82.7366 163.832 102.654 163.832 125.188V130.222C163.832 132.719 165.859 134.746 168.356 134.746H231.643C234.141 134.746 236.167 132.719 236.167 130.222V125.169C236.167 102.643 221.531 82.733 200.029 76.012H200.032Z" fill="url(#paint1_radial_1_10722)"/>
+</g>
+<use xlink:href="#flower-09-petal-flower-design-inner" transform="translate(273.205 -73.205) rotate(60)"/>
+<use xlink:href="#flower-09-petal-flower-design-inner" transform="translate(473.205 126.795) rotate(120)"/>
+<use xlink:href="#flower-09-petal-flower-design-inner" transform="translate(400 400) rotate(-180)"/>
+<use xlink:href="#flower-09-petal-flower-design-inner" transform="translate(126.795 473.205) rotate(-120)"/>
+<use xlink:href="#flower-09-petal-flower-design-inner" transform="translate(-73.2051 273.205) rotate(-60)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_1_10722" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 102.273) rotate(-90) scale(98.0343 62.2892)">
+<stop offset="0.17487" stop-color="#182F2F"/>
+<stop offset="0.507782" stop-color="#FE9400"/>
+<stop offset="0.684752" stop-color="#FFDB01"/>
+<stop offset="0.927673" stop-color="#E6ECFD"/>
+</radialGradient>
+<radialGradient id="paint1_radial_1_10722" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(200 130.977) rotate(-90) scale(58.7342 39.792)">
+<stop stop-color="#182F2F"/>
+<stop offset="0.507782" stop-color="#FE9400"/>
+<stop offset="0.672445" stop-color="#FFDB01"/>
+<stop offset="0.927673" stop-color="#E6ECFD"/>
+</radialGradient>
+<clipPath id="clip0_1_10722">
+<rect width="400" height="400" fill="white"/>
+</clipPath>
+</defs>
+</svg>

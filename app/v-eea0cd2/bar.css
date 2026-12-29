@@ -22,6 +22,6 @@
 .moves { .i-main { background: none !important; border-color: transparent !important; box-shadow: none !important; } .i-go, .i-cancel { transition: none; } .i-pair > * { justify-self: start; overflow: hidden; white-space: nowrap; }
   :is(#i-icons > *, #i-box, #i-copy-sum, #i-open section > *, #i-open form > *) { will-change: transform, opacity; } }     #i-flow { position: relative; > .i-gone { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; } }
 @media (max-height: 780px) { #i-open .i-go, #i-open .i-cancel { height: 54px; } }
-#isle { -webkit-tap-highlight-color: transparent; } @media (max-width: 760px) { #demo { z-index: 39; bottom: 104px; > div { max-height: calc(100vh - 166px); } } }
+#isle { -webkit-tap-highlight-color: transparent; } @media (max-width: 760px) { #rehearsal { z-index: 39; bottom: 104px; > div { max-height: calc(100vh - 166px); } } }
 #i-copy-sum.empty { color: #acc1c166; }
 [data-state=lands] #i-rest:focus-visible { outline: 0; }

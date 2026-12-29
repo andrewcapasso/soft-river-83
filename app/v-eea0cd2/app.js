@@ -2,6 +2,7 @@ import { $, $$, calm, STOCKS, PICKS, TRENDING, SECTORS, mark, store, register, g
 import { waiting as waitsFor } from './fates.js'
 import { PEOPLE } from './moves.js'
 import { dayWord } from './market.js'
+import * as tabs from './tabs.js'
 import { smallFlower } from './flower.js'
 import { charts } from './charts.js'
 import { unfold } from './grow.js'
@@ -147,15 +148,15 @@ const html = `
   <div class="banner"><button data-go="kyc"><i>${icon('bank')}</i><span></span>${icon('next')}</button></div>
   <header class="bar">
     <button class="home" data-go="app/balance" aria-label="Petal"><img src="art/petal-symbol.svg" alt="" width="20" height="20"></button>
-    <nav aria-label="Main">${['Balance', 'Invest', 'Crypto'].map(x => `<button data-go="app/${x.toLowerCase()}">${x}</button>`).join('')}</nav>
+    <nav aria-label="Main">${[['Balance', 'balance'], ['Stocks', 'invest'], ['Crypto', 'crypto']].map(([x, at]) => `<button data-go="app/${at}">${x}</button>`).join('')}</nav>
     <div class="find">${icon('search')}<input role="combobox" aria-label="Search stocks" aria-expanded="false" aria-controls="found" aria-autocomplete="list" placeholder="Search" autocomplete="off" spellcheck="false"><kbd>⌘K</kbd><ul id="found" role="listbox" aria-label="Stocks" hidden></ul></div>
-    <div class="account"><button aria-label="Account" aria-expanded="false">${icon('person')}</button><div hidden><p><b>Rose Testperson</b><small>rose@example.com</small></p><button data-reset>Log out</button></div></div>
+    <div class="account"><button aria-label="Account" aria-expanded="false">${icon('person')}</button><div hidden><p><b>Rose Testperson</b><small>rose@example.com</small></p><button data-go="kyc">ID check <small></small></button><button data-reset>Start over</button></div></div>
   </header>
   <div class="body">
     <div class="glow" aria-hidden="true"></div>
     <main tabindex="-1"><div class="page own"></div></main>
     <aside aria-label="Your summary">
-      <div class="rail">${['orders', 'money'].map(t => `<button data-tab="${t}" aria-label="${LABELS[t]}">${icon(t)}</button>`).join('')}</div>
+      <div class="rail">${Object.keys(TABS).map(t => `<button data-tab="${t}" aria-label="${LABELS[t]}">${icon(t)}</button>`).join('')}</div>
       <div class="panel"><header><h2></h2><button class="pin" aria-label="Keep beside the page">${icon('pin')}</button></header><div class="list"></div></div>
     </aside>
   </div>`
@@ -165,14 +166,14 @@ const valid = place => {
   const [kind, id] = place.split('/')
   return kind === 'stock' ? id in STOCKS : kind === 'picks' ? id in PICKS : kind === 'stocks' ? !id || SECTORS.includes(id) : kind in PAGES
 }
-const shown = {}
+let chartOf = null, turning = false
 function chartUp() {
   const slot = $('[data-chart]', page), kind = slot?.dataset.chart
-  for (const k in shown) if (k !== kind) shown[k].leave()
-  if (!kind) return
-  const c = shown[kind] ??= charts({ stocksOnly: kind === 'stocks' })
-  if (c.el.parentNode !== slot) slot.append(c.el)
-  c.update(counted(), ON_TOTAL.includes(board.flying))
+  if (!kind) return chartOf?.leave()
+  const c = chartOf ??= charts({ stocksOnly: kind === 'stocks' }), old = c.el.parentNode
+  if (old !== slot) { if (old) old.style.height = old.offsetHeight + 'px'; slot.append(c.el) }
+  if (!turning && !tabs.busy()) c.sink(0)
+  c.update(counted(), { landed: ON_TOTAL.includes(board.flying), only: kind === 'stocks', tab: turning })
 }
 function draw(live) {
   const [kind, id] = now.split('/')
@@ -183,7 +184,7 @@ function draw(live) {
   el.classList.toggle('glows', !!next.glow)
   if (next.html === drawn) { chartUp(); return false }
   if (live && drawn) { const made = document.createElement('div'); made.innerHTML = next.html; if (twins(page, made)) { drawn = next.html; patch(page, made); chartUp(); arrows(); return 'patched' } }
-  page.innerHTML = drawn = next.html; chartUp()
+  if (!turning) tabs.end(); page.innerHTML = drawn = next.html; chartUp()
   if (slid) $('.row', page)?.scrollTo({ left: slid, behavior: 'instant' })
   arrows(); return true
 }
@@ -213,13 +214,13 @@ const words = x => { const r = document.createRange(); r.selectNodeContents(x); 
 const ON_TOTAL = ['usdc', 'bank']
 export const board = {
   flying: '',
-  number: kind => onBalance() ? !ON_TOTAL.includes(kind) ? $$('.numbers dd > span', page)[+(kind === 'wallet')] : shown.all?.total() && page.contains(shown.all.el) ? shown.all.total() : null : null,
+  number: kind => onBalance() ? !ON_TOTAL.includes(kind) ? $$('.numbers dd > span', page)[+(kind === 'wallet')] : chartOf?.total() && page.contains(chartOf.el) ? chartOf.total() : null : null,
   sees: kind => ON_TOTAL.includes(kind) && empty() ? inside($('h1', page)) : inside(board.number(kind)),
   soon: kind => ON_TOTAL.includes(kind) && empty(),
   parts(kind) {
     if (board.soon(kind)) return { out: [$('.label', page), $('h1', page)], aside: [] }
     const x = board.number(kind); if (!x) return { out: [], aside: [] }
-    if (ON_TOTAL.includes(kind)) return { out: [x], aside: [$('.under', shown.all.el)] }
+    if (ON_TOTAL.includes(kind)) return { out: [x], aside: [$('.under', chartOf.el)] }
     if (!asides.has(x)) { const me = x.getBoundingClientRect(), mid = innerWidth / 2; asides.set(x, $$('.numbers > div', page).filter(d => { const r = d.getBoundingClientRect(); return !d.contains(x) && r.left > me.left && r.left < mid && r.top >= me.top - 60 })) }
     return { out: [x], aside: asides.get(x) }
   },
@@ -281,7 +282,16 @@ function pickTo(place) {
   if (hadFocus) view.focus({ preventScroll: true })
 }
 
+const TABBED = ['balance', 'invest', 'crypto']
+function turnTo(place) {
+  const was = tabs.look(view, page, chartOf), hadFocus = page.contains(document.activeElement); seen[now] = view.scrollTop
+  page = document.createElement('div'); page.className = 'page'; view.append(page); now = place; drawn = null; turning = true; draw(); turning = false; view.scrollTop = 0
+  tabs.change(view, was, page, chartOf); arrows(); if (hadFocus) view.focus({ preventScroll: true })
+}
+
 async function open(place, from) {
+  if (from === 'app' && !calm && !stockShown && !moving && TABBED.includes(now) && TABBED.includes(place)) { pressed = null; card.end(); return turnTo(place) }
+  tabs.end()
   const deeper = now.includes('/'), hadFocus = page.contains(document.activeElement), symbol = place.startsWith('stock/') && place.slice(6)
   const ask = pressed || history.state?.row, here = from === 'app' && !calm; pressed = null
   seen[now] = view.scrollTop
@@ -315,14 +325,14 @@ function mount(section) {
   $('.panel h2', el).after(flower)
   const beside = () => unfolded && pinned && wide.matches
   function layout() {
-    if (el.classList.contains('beside') !== beside()) moving?.end(), card.end()
+    if (el.classList.contains('beside') !== beside()) moving?.end(), card.end(), tabs.end()
     el.classList.toggle('unfolded', unfolded); el.classList.toggle('beside', beside())
     $('.panel', el).inert = !unfolded
     $('.pin', el).ariaPressed = beside(); $('.pin', el).hidden = !wide.matches
     $$('[data-tab]', el).forEach(b => b.ariaPressed = unfolded && b.dataset.tab === tab)
   }
   function fill() {
-    if (!tab) { tab = 'orders'; layout() }
+    if (!tab) { tab = steps(store.get()).every(x => x.part === 1) ? 'orders' : 'steps'; layout() }
     const [title, body] = TABS[tab], s = counted(), next = body(s), list = $('.list', el), made = document.createElement('div'); made.innerHTML = next
     const same = $('.panel h2', el).textContent === title && list.children.length; $('.panel h2', el).textContent = title
     if (list.said !== next) { list.said = next; same ? patch(list, Object.assign(made, { className: 'list' })) : list.innerHTML = next }
@@ -383,11 +393,11 @@ function mount(section) {
     if (island?.startsWith('aside') && allAside(store.get(), island).length > 1) { tab = 'orders'; unfolded = true; fill(); layout(); return $('.list button', el)?.focus({ preventScroll: true }) }
     if (island) dispatchEvent(new CustomEvent('island', { detail: island }))
     if (slide) { const row = $('.row', page); row.scrollBy({ left: slide * (row.firstElementChild.offsetWidth + 24), behavior: calm ? 'instant' : 'smooth' }) }
-    if (reset !== undefined) { out() }
+    if (reset !== undefined) { delete document.documentElement.dataset.login; out() }
   })
   view.addEventListener('focusin', e => !landing && e.target.matches(':focus-visible') && e.target.closest('.row > button')?.scrollIntoView({ block: 'nearest', inline: 'start', behavior: calm ? 'instant' : 'smooth' }))
   addEventListener('arrived', e => { if (e.detail.name === 'app' && document.activeElement === document.body) view.focus({ preventScroll: true }) })
-  view.addEventListener('scroll', arrows, true); new ResizeObserver(arrows).observe(view); addEventListener('resize', () => { moving?.end(); card.end() })
+  view.addEventListener('scroll', arrows, true); new ResizeObserver(arrows).observe(view); addEventListener('resize', () => { moving?.end(); card.end(); tabs.end() })
   addEventListener('pointerdown', e => {
     if (!e.target.closest('.account')) account(false)
     if (unfolded && !beside() && el.contains(e.target) && !e.target.closest('aside')) { unfolded = false; layout() }
@@ -404,6 +414,8 @@ function mount(section) {
   store.on(s => {
     const says = banner(s); if (says) $('.banner span', el).textContent = says
     el.classList.toggle('cleared', !says); $('.banner button', el).inert = !says
+    $('.account small:last-child', menu.children[1]).textContent = steps(s)[1].note
+    menu.children[1].disabled = s.account === 'open'
     refresh()
   })
 

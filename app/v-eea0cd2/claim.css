@@ -1,0 +1,37 @@
+@property --edge { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes edge { to { --edge: 360deg; } }
+#claim { --k: max(min(100vw / 1920, 100vh / 1146), .52px); background: #192f2f; color: #fff; overflow: hidden; transition: background-color .9s var(--big); }
+.bar-coat { position: absolute; bottom: 32px; left: 50%; width: 350px; height: 60px; margin-left: -175px; opacity: 0; pointer-events: none; background: linear-gradient(#22413d, #0f1e1e 70%); }
+#claim.night { background: #0f1e1e; }
+#welcome { position: absolute; left: 0; right: 0; top: calc(50% - 369 * var(--k)); padding: 0 24px; text-align: center; }
+#welcome > * { opacity: 0; }
+#welcome h1 { font-size: max(40px, 70 * var(--k)); line-height: 1; letter-spacing: -.02em; }
+#welcome p { margin-top: max(12px, 14 * var(--k)); font-size: max(15px, 20 * var(--k)); color: #ffffffb3; }
+#take { position: relative; margin-top: max(36px, 66 * var(--k)); height: 64px; padding: 0 40px; font-size: 14px; font-weight: 600; color: var(--ink); border: 3px solid transparent; border-radius: 16px;
+  background: linear-gradient(#fff, #fff) padding-box, conic-gradient(from var(--edge), #182f2f, #3e4bf3 22%, #e91fff 61%, #f7aaff 73%, #182f2f) border-box;
+  box-shadow: 0 0 50px #e91fff4d, 0 0 10px #3e4bf3; animation: edge 6s linear infinite; transition: filter .2s; }
+#take:hover { filter: brightness(.94); }
+
+#garden { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.lo { transform-origin: 128.99px 118.15px; } .li { transform-origin: 158.72px 152.42px; }
+#rise { transition: transform 1.1s var(--big); }
+#rise .white { opacity: 0; transition: opacity .35s .6s; } #rise .full { transition: opacity .45s .55s; }
+#rise.tiny .white { opacity: 1; } #rise.tiny .full { opacity: 0; }
+#rise.tiny .white use { animation: chase 1.2s linear infinite; animation-delay: calc(var(--i) * .2s - 1.2s); }
+@keyframes chase { 0%, 45% { opacity: 1; } 75%, 90% { opacity: .1; } 100% { opacity: 1; } }
+#spinning { position: absolute; left: 0; right: 0; top: calc(50% + 48 * var(--k)); text-align: center; font-size: 14px; color: #ffffff99; opacity: 0; transition: opacity .3s; }
+
+#wallet { pointer-events: none; position: absolute; left: 50%; top: calc(50% - 30 * var(--k)); width: 0; height: 0; }
+#tile, #pocket { position: absolute; opacity: 0; }
+#tile { left: calc(-177 * var(--k)); top: calc(-271 * var(--k)); width: calc(354 * var(--k)); height: calc(354 * var(--k)); border-radius: 24%;
+  background: linear-gradient(#0009, #0000 95%), #0f1e1e; box-shadow: 0 0 calc(53 * var(--k)) #000; }
+#tile::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(135deg, #ffffffa8, #fff2 35%, #fff0 60%);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+#tile svg { position: absolute; inset: 14%; width: 72%; height: 72%; overflow: visible; filter: drop-shadow(0 0 5px #fff3) drop-shadow(0 6px 10px #0006); }
+#pocket { left: calc(-210 * var(--k)); top: calc(-127 * var(--k)); width: calc(420 * var(--k)); height: calc(247 * var(--k)); border-radius: 3px 3px calc(56 * var(--k)) calc(56 * var(--k));
+  background: linear-gradient(#ffffff0f, #3535350a); backdrop-filter: blur(calc(14 * var(--k))); -webkit-backdrop-filter: blur(calc(14 * var(--k))); border: 1px solid; border-color: #ffffff1f #ffffff0a #fff0; }
+#pocket::before { content: ""; position: absolute; inset: calc(16 * var(--k)) calc(18 * var(--k)); border: dashed #ffffff1c; border-width: 0 1px; mask: linear-gradient(#000, #0000 85%); }
+#named { position: absolute; left: -200px; width: 400px; top: calc(177 * var(--k)); text-align: center; font-size: max(19px, 24 * var(--k)); opacity: 0; }
+#named small { display: block; margin-top: 8px; font-size: 14px; color: #fff9; }
+#choice { position: absolute; left: 50%; bottom: max(28px, calc(50% - 510 * var(--k))); width: max(300px, 460 * var(--k)); translate: -50%; opacity: 0; }
+#choice .later { display: block; width: 100%; padding: 16px; margin-top: 4px; text-align: center; color: #ffffffd9; } #choice .later:hover { color: #fff; }
