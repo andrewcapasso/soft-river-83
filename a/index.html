@@ -19,6 +19,10 @@
 @media (max-width: 760px) { #demo { left: 20px; bottom: 5px; font-size: 11px; } #transfer h1 { font-size: 36px; } }
 </style>
 <body>
+<script>
+const PERSONAL = '[type=email], [type=file], [name=first], [name=middle], [name=last], [name=born], [name=street], [name=apt], [name=city], [name=zip], [name=state], [name=phone], [name=tin], [name=employer], [name=job], [name=estreet], [name=eapt], [name=ecity], [name=ezip], [name=typed], [name=context]'
+for (const kind of ['focusin', 'pointerdown', 'beforeinput', 'paste', 'drop']) addEventListener(kind, e => { const x = e.target; if (!x.matches?.(PERSONAL)) return; if (x.type === 'file') x.disabled = true; else if (x.tagName !== 'SELECT') x.readOnly = true; if (kind !== 'focusin' && kind !== 'pointerdown') e.preventDefault() }, true)
+</script>
 <div id="stage"></div>
 <p id="demo">Demo with sample details. Nothing is saved or sent.</p>
 <script type="module" src="main.js"></script>

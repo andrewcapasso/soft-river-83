@@ -9,6 +9,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+const PERSONAL = '[type=email], [type=file], [name=first], [name=middle], [name=last], [name=born], [name=street], [name=apt], [name=city], [name=zip], [name=state], [name=phone], [name=tin], [name=employer], [name=job], [name=estreet], [name=eapt], [name=ecity], [name=ezip], [name=typed], [name=context]'
+for (const kind of ['focusin', 'pointerdown', 'beforeinput', 'paste', 'drop']) addEventListener(kind, e => { const x = e.target; if (!x.matches?.(PERSONAL)) return; if (x.type === 'file') x.disabled = true; else if (x.tagName !== 'SELECT') x.readOnly = true; if (kind !== 'focusin' && kind !== 'pointerdown') e.preventDefault() }, true)
+</script>
 <canvas id="c" aria-hidden="true"></canvas>
 <div id="mark"><img src="petal-logo-white.svg" alt=""><img src="petal-logo.svg" alt="Petal"></div>
 <form id="form" autocomplete="off" novalidate></form>

@@ -171,7 +171,7 @@ function restart() { document.body.animate([{ opacity: 1 }, { opacity: 0 }], { d
 back.onclick = () => go(s - 1); close.onclick = restart
 addEventListener('keydown', e => { if (e.key === 'Escape') s ? s < LAST && go(s - 1) : code.hidden || ask(false) })
 addEventListener('wheel', e => { if (!e.target.closest?.('.step')) steps[s].scrollTop += e.deltaY }, { passive: true })
-const BLANK = new URLSearchParams(location.search).has('blank')
+const BLANK = false
 function fill(s) {
   const st = steps[s]; $$('input, select', st).forEach(e => { if (SAMPLE[e.name] && !e.value) { e.value = SAMPLE[e.name]; clear(e.name) } }); sync()
   if (s === 4) for (const n of ['front', 'back']) { const d = $(`[data-name=${n}]`); d.classList.add('has', 'demo'); $('small', d).textContent = 'Uploaded' }
