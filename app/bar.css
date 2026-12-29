@@ -1,0 +1,27 @@
+#isle[data-state=row] { width: min(540px, 100vw - 24px); height: 88px; }
+#i-top { position: absolute; z-index: 2; left: 0; right: 0; top: 0; pointer-events: none; }
+#i-lead { position: absolute; left: 0; right: 0; top: 0; }
+#i-icons { position: absolute; left: 50%; top: 0; > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; white-space: nowrap; font-weight: 400; font-size: 15px; line-height: 17px; }
+  svg { display: block; width: 16px; height: 16px; fill: currentColor; } .line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } }
+#i-words { position: absolute; left: calc(50% - min(350px, 100vw - 24px) / 2 + 47px); top: 22px; font-size: 15px; line-height: 17px; white-space: pre; s { text-decoration: none; } u { visibility: hidden; text-decoration: none; } }
+:is([data-state=row], [data-state=open], .moves[data-state=rest], [data-state=note]) :is(#i-icons, #i-words) { transition: opacity .16s; } :is([data-state=row], [data-state=open]) :is(#i-icons, #i-words) { opacity: 1 !important; }
+:is([data-state=note], [data-state=open][data-doing=end]) :is(#i-icons, #i-words) { opacity: 0 !important; }
+#i-top { transition: opacity .16s, visibility 0s; } [data-state=full] #i-top { opacity: 0; visibility: hidden; transition: opacity .16s, visibility 0s .16s; }
+
+.i-hit { position: absolute; top: 8px; border-radius: 10px; pointer-events: auto; touch-action: manipulation; #isle &:focus-visible { outline-offset: -2px; } }
+#i-words s::before { content: ""; position: absolute; inset: -14px -12px -13px -39px; border-radius: 10px; background: #ffffff12; opacity: 0; } .worded[data-state=rest]:not(.moves) #i-words s::before { opacity: 1; }
+[data-state=rest] .i-hit:hover { background: #ffffff12; } .carries[data-state=rest] .i-hit, [data-state=lands] .i-hit { display: none; }
+#i-close { position: absolute; right: 8px; top: 8px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: #9db0b0; pointer-events: auto; &:hover { color: #fff; } #isle &:focus-visible { outline-offset: -4px; } }
+#i-grow { position: absolute; left: 88px; top: 12px; margin: 0; pointer-events: auto; }
+.thin { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+#i-box { position: absolute; left: 50%; bottom: 0; border-radius: 9px; background: #1c2b2b; box-shadow: inset 0 0 0 1px #2a3939; visibility: hidden; pointer-events: none; }
+#i-copy-sum { position: absolute; z-index: 3; left: 50%; bottom: 0; height: 44px; font-size: 40px; line-height: 44px; letter-spacing: -.01em; white-space: pre; transform-origin: 0 0; visibility: hidden; pointer-events: none; }
+.i-away [data-digit], .i-carried-unit .i-away em { opacity: 0 !important; } #i-copy-sum em { margin-left: .2em; font-style: normal; color: #acc1c166; } .i-carried-sum #i-land .lands-num { opacity: 0 !important; }
+.i-live { #i-open { opacity: 1; visibility: visible; } &:not(.i-long) #i-open { overflow: visible; } }
+.moves { .i-main { background: none !important; border-color: transparent !important; box-shadow: none !important; } .i-go, .i-cancel { transition: none; } .i-pair > * { justify-self: start; overflow: hidden; white-space: nowrap; }
+  :is(#i-icons > *, #i-box, #i-copy-sum, #i-open section > *, #i-open form > *) { will-change: transform, opacity; } }     #i-flow { position: relative; > .i-gone { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none; } }
+@media (max-height: 780px) { #i-open .i-go, #i-open .i-cancel { height: 54px; } }
+#isle { -webkit-tap-highlight-color: transparent; } @media (max-width: 760px) { #demo { z-index: 39; bottom: 104px; > div { max-height: calc(100vh - 166px); } } }
+#i-copy-sum.empty { color: #acc1c166; }
+[data-state=lands] #i-rest:focus-visible { outline: 0; }

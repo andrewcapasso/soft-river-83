@@ -1,0 +1,26 @@
+#signin { background: #fff; }
+#signin .side { position: absolute; inset: 0 calc(50% + 16px) 0 0; display: grid; place-items: center; padding: 32px 24px; overflow-y: auto; }
+#signin .step { width: 100%; max-width: 425px; }
+#signin h1 { margin: 0 -15px 64px; font-size: clamp(26px, 2.9vw, 32px); line-height: 1.4; text-align: center; text-wrap: balance; color: var(--ink); outline: 0; }
+#signin .field > input { height: 60px; border-color: #dfe5f5; }
+#signin .field > input:focus { border-color: var(--blue); }
+#signin .main { margin-top: 32px; }
+
+#signin .step { display: grid; } #signin .ask, #signin .code { grid-area: 1 / 1; align-self: end; } #signin .ask[hidden] { display: block !important; visibility: hidden; }
+#signin .code { text-align: center; } #signin .code h1 { margin-bottom: 0; line-height: 1.25; }
+#signin .digits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 32px; }
+#signin .digits b { display: grid; place-items: center; height: 72px; overflow: hidden; font-size: 24px; color: var(--ink); background: #fff; border: 1px solid #dfe5f5; border-radius: 8px; }
+#signin .digits + p { margin-top: 16px; font-size: 13px; color: #182f2fa8; }
+#signin .other { margin-top: 4px; padding: 10px 16px; color: #182f2fa8; } #signin .other:hover { color: var(--text); }
+
+#signin .panel { position: absolute; inset: 32px 32px 32px calc(50% - 16px); border-radius: 8px; overflow: hidden; background: linear-gradient(115deg, #182f2f 12%, #3e4bf3 52%, #f7aaff 78%, #e6ecfd); }
+.moving { position: absolute; inset: 0; width: 100%; height: 100%; }
+#signin .panel img { position: absolute; left: 50%; top: 50%; width: 100px; transform: translate(-50%, -50%); transition: opacity 1.2s; }
+#signin .panel .dark { opacity: 0; } #signin.pale .panel .dark { opacity: 1; } #signin.pale .panel img:not(.dark) { opacity: 0; }
+#signin.opens :is(.side, .panel img) { opacity: 0 !important; transition: opacity .28s; }
+#signin .main { position: relative; overflow: hidden; } #signin .main span { position: relative; }
+
+@media (max-width: 760px) {
+  #signin .panel { inset: 16px 16px 66% 16px; }
+  #signin .side { inset: 34% 0 0; } #signin .digits { gap: 7px; } #signin .digits b { height: 60px; }
+}

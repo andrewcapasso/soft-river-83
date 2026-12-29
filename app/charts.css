@@ -1,0 +1,18 @@
+.charts { container-type: inline-size; width: 100%; margin-bottom: 40px; }
+.charts > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px 24px; margin-bottom: 20px; }
+.charts h1.big, #app .own .charts h1.big { margin: 0 0 0 -2px; max-width: none; font-size: 64px; line-height: 1.02; letter-spacing: -.03em; white-space: nowrap; }
+.charts .under { display: flex; align-items: baseline; gap: 12px; width: 0; height: 24px; white-space: nowrap; font-size: 16px; line-height: 24px; color: #5a6d92; } .charts .under small { font-size: 13px; }
+.charts .under[data-tone=up] { color: #14804a; } .charts .under[data-tone=down] { color: #c0392f; }
+
+.charts .switch { position: relative; display: flex; flex: none; padding: 5px 8px; border-radius: 99px; background: #f3f6ff; font-size: 15px; letter-spacing: -.01em; }
+.charts .switch button { position: relative; min-width: 98px; height: 38px; padding: 2px 18px 0; text-align: center; border-radius: 99px; color: #5a6d92; white-space: nowrap; transition: color .3s; } .charts .switch button:hover, .charts .switch [aria-selected=true] { color: var(--text); }
+.charts .switch button:focus-visible { outline-offset: -1px; }
+.charts .switch i { position: absolute; left: 0; top: 5px; height: 38px; border-radius: 99px; background: #fff; box-shadow: 0 3px 14px #3e4bf324; }
+
+.charts .plot { position: relative; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .charts canvas { position: absolute; left: -32px; top: -32px; pointer-events: none; }
+.charts .dial { position: absolute; border-radius: 99px; cursor: grab; touch-action: pan-y; } .charts .dial:active { cursor: grabbing; }
+.charts .say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@container (max-width: 779px) { .charts > header { flex-direction: column; } .charts .switch { margin-left: -4px; } }
+@container (max-width: 879px) { .charts .switch button { min-width: 0; } }
+@media (max-width: 690px) { .charts h1.big, #app .own .charts h1.big { font-size: min(64px, 16vw - 14px); line-height: 68px; } }
