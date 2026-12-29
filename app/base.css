@@ -1,11 +1,12 @@
-@font-face { font-family: "Instrument Sans"; src: url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1ZuWi3g.woff2) format("woff2"); font-weight: 400 600; font-display: block; size-adjust: 101.5%; ascent-override: 73.9%; descent-override: 19.7%; line-gap-override: 9.9%; }
+@font-face { font-family: "PP Mori"; src: url(fonts/PPMori-Regular.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "PP Mori"; src: url(fonts/PPMori-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: block; }
 :root {
   --ink: #182f2f; --text: #18202f; --soft: #18202f8c; --line: #e6ecfd; --page: #f6f8ff; --blue: #3e4bf3; --fuchsia: #e91fff; --pink: #f7aaff; --orange: #fe9400;
   --night: #0a1919; --night-2: #1c2b2b; --night-3: #263d3d; --night-line: #2a3939; --up: #1da55a; --down: #d8433a;
   --enter: cubic-bezier(.1,0,0,1); --resize: cubic-bezier(.719,0,.284,1); --big: cubic-bezier(.78,0,.22,1);
 }
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; overflow: hidden; background: #fff; color: var(--text); font: 15px/1.45 "Instrument Sans", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html, body { height: 100%; overflow: hidden; background: #fff; color: var(--text); font: 15px/1.45 "PP Mori", Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, b, strong, th { font-weight: 400; } h1, h2 { letter-spacing: -.01em; }
 button, input, select { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; } a { color: inherit; }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -30,7 +31,7 @@ button, input, select { font: inherit; color: inherit; } button { background: no
 .field > input:hover, .field > select:hover { border-color: var(--line); } .field > input:focus, .field > select:focus { border-color: var(--blue); outline: 0; }
 
 .mark { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(200deg, var(--b, #e6ecfd), var(--a, #e6ecfd)); color: var(--c, #182f2f); font-size: 13px; font-weight: 600; font-style: normal; }
-
+.mark.logo { background: url(art/logos.webp) calc(var(--x) * 100% / 9) calc(var(--y) * 100% / 4) / 1000% 500% var(--tile); box-shadow: inset 0 0 0 1px #182f2f12; }
 .chip { display: inline-block; font-size: 12px; line-height: 1; padding: 5px 7px; border-radius: 5px; font-variant-numeric: tabular-nums; }
 .chip.up { color: #14804a; background: #1da55a1f; } .chip.down { color: #c0392f; background: #d8433a1a; }
 .spin { display: inline-block; animation: spin 1.6s steps(7) infinite; } @keyframes spin { to { transform: rotate(360deg); } }

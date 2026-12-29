@@ -200,7 +200,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
   }
 
 
-  const font = size => { k.font = `400 ${size}px "Instrument Sans", Inter, system-ui, sans-serif` }
+  const font = size => { k.font = `400 ${size}px "PP Mori", Inter, system-ui, sans-serif` }
   function text(s, x, y, size, { c = TEXT, a = 1, at = 'left', track = -.02 } = {}) { if (a <= .004) return; k.globalAlpha = clamp(a); font(size); k.letterSpacing = `${size * track}px`; k.textAlign = at; k.fillStyle = c; k.fillText(s, x, y); k.letterSpacing = '0px'; k.globalAlpha = 1 }
   const bend = () => S.curl.v * Math.PI * .985 / G.arch.len
   function land(x, y) {
@@ -381,7 +381,7 @@ export function charts({ views = ['Performance', 'Split', 'Movers', 'Future'], s
 
 
   const size = new ResizeObserver(room), zoomed = () => { if (G) room() }
-  function watch() { if (watching) return; watching = true; size.observe(plot); addEventListener('resize', zoomed); document.fonts.load('400 20px "Instrument Sans"').then(() => { if (G && watching) { measure(); wake(.1) } }) }
+  function watch() { if (watching) return; watching = true; size.observe(plot); addEventListener('resize', zoomed); document.fonts.load('400 20px "PP Mori"').then(() => { if (G && watching) { measure(); wake(.1) } }) }
 
   function update(state, landed) {
     const next = portfolio(state, { stocksOnly }), old = p, fresh = !old
